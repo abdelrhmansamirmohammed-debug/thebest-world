@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم THEBEST | التغيرات الرقمية والهوية — EL DASHASH</title>
+
+  <!-- تحميل الخطوط العربية واللاتينية المناسبة للطابع القوطي والفاخر -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050308',
+            abyss: '#090512',
+            crypt: '#110821',
+            violetRoyal: '#7c3aed',
+            violetNeon: '#a855f7',
+            violetGlow: '#c084fc',
+            crimsonGhost: '#e879f9'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+            gothic: ['Cinzel Decorative', 'Cairo', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050308;
+      --bg-card: rgba(16, 8, 30, 0.86);
+      --border-purple: rgba(168, 85, 247, 0.35);
+      --neon-purple: #a855f7;
+      --bright-lilac: #d8b4fe;
+      --text-main: #f3e8ff;
+      --text-muted: #c4b5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(124, 58, 237, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(88, 28, 135, 0.28), transparent 55%),
+        linear-gradient(180deg, #050308 0%, #090512 48%, #040207 100%);
+      color: var(--text-main);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* طبقة الجسيمات المرعبة بالخلفية */
+    #horror-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ضباب قوطي خفيف متحرك */
+    .eerie-fog {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(139, 92, 246, 0.08), transparent 60%),
+        radial-gradient(ellipse at 75% 65%, rgba(192, 132, 252, 0.06), transparent 55%);
+      animation: fogDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes fogDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* تأثير وميض قوطي خفيف للعناوين */
+    @keyframes eerieFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 12px rgba(168, 85, 247, 0.65), 0 0 28px rgba(124, 58, 237, 0.35);
+      }
+      20%, 24%, 55% {
+        opacity: 0.72;
+        text-shadow: 0 0 4px rgba(168, 85, 247, 0.2);
+      }
+    }
+
+    .eerie-title {
+      animation: eerieFlicker 7s infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* بطاقات بنفسجية سوداء فاخرة */
+    .gothic-card {
+      background: linear-gradient(155deg, rgba(22, 10, 40, 0.9), rgba(8, 4, 15, 0.94));
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.75),
+        inset 0 0 24px rgba(124, 58, 237, 0.12);
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gothic-card:hover {
+      border-color: rgba(216, 180, 254, 0.65);
+      box-shadow:
+        0 14px 40px rgba(88, 28, 135, 0.45),
+        inset 0 0 28px rgba(168, 85, 247, 0.2);
+    }
+
+    .gothic-frame {
+      position: relative;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      box-shadow:
+        0 0 0 4px rgba(124, 58, 237, 0.08),
+        0 0 45px rgba(124, 58, 237, 0.24);
+    }
+
+    .research-prose {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 1.18rem;
+      line-height: 2;
+      color: #f5eeff;
+    }
+
+    /* أزرار التبويب والصفحات الست */
+    .page-tab-btn {
+      transition: all 0.22s ease;
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      background: rgba(15, 7, 28, 0.8);
+      color: #ddd6fe;
+    }
+
+    .page-tab-btn:hover {
+      border-color: rgba(216, 180, 254, 0.7);
+      background: rgba(88, 28, 135, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .page-tab-btn.active-tab {
+      background: linear-gradient(135deg, #6d28d9, #9333ea, #581c87);
+      border-color: #e9d5ff;
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.65);
+    }
+
+    /* شريط تمرير متناسق */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06030b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #7c3aed, #4c1d95);
+      border-radius: 9999px;
+    }
+
+    /* إعدادات الطباعة وحفظ PDF */
+    @media print {
+      #horror-canvas,
+      .eerie-fog,
+      .no-print,
+      #ai-widget-container,
+      #visitor-modal,
+      #mail-modal,
+      #entrance-gate-overlay {
+        display: none !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt !important;
+      }
+
+      .app-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .gothic-card, .gothic-frame {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+
+      .research-prose {
+        color: #111827 !important;
+        font-size: 11.5pt !important;
+        line-height: 1.75 !important;
+      }
+
+      .print-all-pages .research-page-panel {
+        display: block !important;
+        page-break-before: always;
+      }
+
+      .text-purple-200, .text-purple-300, .text-purple-400, .text-fuchsia-300, .text-white {
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-purple-600 selection:text-white">
+  <!-- خلفية الجسيمات والضباب المرعب -->
+  <canvas id="horror-canvas" aria-hidden="true"></canvas>
+  <div class="eerie-fog" aria-hidden="true"></div>
+
+  <div class="app-shell max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7">
+    <!-- الشريط العلوي: تبديل اللغات (4 لغات) + الصوت المرعب + الطباعة PDF + عداد الزوار -->
+    <header class="no-print gothic-card rounded-2xl p-3.5 sm:p-4 mb-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
+      <!-- تبديل اللغات الأربع (العربية افتراضياً + 3 لغات إضافية) -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs sm:text-sm font-bold text-purple-300 px-2" data-i18n="langLabel">اللغة / Language:</span>
+        <button type="button" data-lang="ar" class="lang-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-700 text-white border border-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.5)] cursor-pointer">
+          العربية
+        </button>
+        <button type="button" data-lang="en" class="lang-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-950/70 text-purple-200 border border-purple-500/30 hover:border-purple-300 cursor-pointer">
+          English
+        </button>
+        <button type="button" data-lang="fr" class="lang-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-950/70 text-purple-200 border border-purple-500/30 hover:border-purple-300 cursor-pointer">
+          Français
+        </button>
+        <button type="button" data-lang="es" class="lang-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-950/70 text-purple-200 border border-purple-500/30 hover:border-purple-300 cursor-pointer">
+          Español
+        </button>
+      </div>
+
+      <!-- أزرار التحكم: عداد الزوار ومعرفتهم، الصوت المرعب، الطباعة PDF، مراسلة الدشاش -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <button id="open-visitor-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-950/80 hover:bg-purple-900/80 text-purple-200 border border-purple-400/40 flex items-center gap-2 cursor-pointer transition">
+          <span>👁️</span>
+          <span data-i18n="visitorsBadge">الزوار:</span>
+          <strong id="visitor-count-display" class="text-fuchsia-300 font-extrabold">0</strong>
+        </button>
+
+        <button id="sound-toggle-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-950/80 hover:bg-purple-900/80 text-purple-200 border border-purple-400/40 flex items-center gap-1.5 cursor-pointer transition">
+          <span id="sound-icon">🕯️</span>
+          <span id="sound-text" data-i18n="soundOn">أجواء مرعبة: مفعّلة</span>
+        </button>
+
+        <button id="open-mail-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-950/80 hover:bg-purple-900/80 text-purple-200 border border-purple-400/40 flex items-center gap-1.5 cursor-pointer transition">
+          <span>✉️</span>
+          <span data-i18n="contactDashash">مراسلة الدشاش</span>
+        </button>
+
+        <button id="print-pdf-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-purple-700 via-fuchsia-700 to-purple-900 hover:from-purple-600 hover:to-purple-800 text-white border border-purple-300/60 shadow-[0_0_20px_rgba(168,85,247,0.45)] flex items-center gap-1.5 cursor-pointer transition">
+          <span>🖨️</span>
+          <span data-i18n="printPdf">طباعة / حفظ PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- لافتة الترحيب الفورية عند فتح الموقع + غلاف مجموعة THEBEST -->
+    <section class="gothic-frame gothic-card rounded-3xl p-5 sm:p-8 lg:p-10 mb-7 relative overflow-hidden">
+      <!-- زخرفة قوطية علوية -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/30 pb-4 mb-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/90 border border-purple-400/40 text-purple-200 text-xs sm:text-sm font-bold">
+          <span>🦇</span>
+          <span data-i18n="groupBadge">مجموعة THEBEST — عالم THEBEST</span>
+        </div>
+        <div class="text-xs sm:text-sm font-bold text-purple-300 tracking-wide">
+          <span data-i18n="subjectLabel">المادة:</span> <strong class="text-white" data-i18n="subjectValue">اللغة العربية</strong>
+          <span class="mx-2 text-purple-500">|</span>
+          <span data-i18n="classLabel">الفصل:</span> <strong class="text-fuchsia-300">2/9</strong>
+        </div>
+      </div>
+
+      <!-- جملة الترحيب الرئيسية عند فتح الموقع -->
+      <div class="text-center mb-8">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-purple-300/90 font-bold mb-2" data-i18n="eerieSubKicker">
+          ✦ البوابة القوطية للبحث اللغوي والثقافي ✦
+        </p>
+        <h1 class="eerie-title text-3xl sm:text-5xl lg:text-6xl font-black text-white mb-3 leading-tight" data-i18n="welcomeBanner">
+          أهلا بيك في THEBESTWORLD
+        </h1>
+        <p class="text-base sm:text-xl font-bold text-purple-200 max-w-3xl mx-auto mb-3" data-i18n="researchMainTitle">
+          بحث اللغة العربية: التغيرات الرقمية والهوية في الفضاء الشبكي المعاصر
+        </p>
+        <p class="text-xs sm:text-sm text-purple-300/85 max-w-3xl mx-auto" data-i18n="researchDesc">
+          منصة بحثية تفاعلية من 6 صفحات تضم محاور الطلاب الخمسة وصفحة المصادر والمراجع، ضمن أجواء بنفسجية وسوداء مرعبة فاخرة.
+        </p>
+      </div>
+
+      <!-- بطاقة قائد المجموعة ومصمم الموقع: عبد الرحمن سمير محمد + EL DASHASH -->
+      <div class="gothic-card rounded-2xl p-4 sm:p-6 mb-7 border-2 border-purple-400/50 bg-gradient-to-r from-purple-950/70 via-[#150829]/90 to-purple-950/70 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 text-center md:text-start flex-col sm:flex-row">
+          <div class="float-slow w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-600 via-fuchsia-800 to-black border border-purple-300/60 flex items-center justify-center text-3xl shadow-[0_0_25px_rgba(168,85,247,0.55)]">
+            👑
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-fuchsia-300 uppercase tracking-wider mb-1" data-i18n="leaderRole">
+              ليدر المجموعة ومصمم الموقع
+            </div>
+            <div class="text-xl sm:text-2xl font-black text-white flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <span data-i18n="leaderName">عبد الرحمن سمير محمد</span>
+              <span class="px-3 py-0.5 rounded-lg text-sm sm:text-base font-gothic font-black bg-black/70 text-purple-300 border border-purple-400/50">
+                EL DASHASH
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-purple-200/90 mt-1" data-i18n="leaderNote">
+              قائد فريق مجموعة THEBEST ومصمم تجربة عالم THEBEST التفاعلية — للتواصل المباشر: abdelrhmansamirmohammed@gmail.com
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <a href="mailto:abdelrhmansamirmohammed@gmail.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%AF%D8%B4%D8%A7%D8%B4%20-%20%D8%B9%D8%A7%D9%84%D9%85%20THEBEST"
+             class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-600 hover:bg-purple-500 text-white border border-purple-200/50 shadow-[0_0_18px_rgba(168,85,247,0.5)] transition">
+            📧 abdelrhmansamirmohammed@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <!-- بيانات الغلاف المدرسية الكاملة: المحافظة، الإدارة، المدرسة، الفصل، والطلاب الـ 5 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- بيانات المؤسسة التعليمية -->
+        <div class="lg:col-span-5 gothic-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-fuchsia-300 border-b border-purple-500/30 pb-2 flex items-center gap-2">
+            <span>🏛️</span>
+            <span data-i18n="schoolInfoTitle">بيانات الغلاف المدرسي</span>
+          </h2>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between gap-2 border-b border-purple-900/50 pb-1.5">
+              <span class="text-purple-300 font-bold" data-i18n="govLabel">المحافظة:</span>
+              <span class="text-white font-extrabold" data-i18n="govValue">محافظة الدقهلية</span>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-purple-900/50 pb-1.5">
+              <span class="text-purple-300 font-bold" data-i18n="adminLabel">الإدارة التعليمية:</span>
+              <span class="text-white font-extrabold" data-i18n="adminValue">إدارة شرق المنصورة</span>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-purple-900/50 pb-1.5">
+              <span class="text-purple-300 font-bold" data-i18n="schoolLabel">المدرسة:</span>
+              <span class="text-white font-extrabold" data-i18n="schoolValue">مدرسة محلة الدمنة الثانوية المشتركة</span>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-purple-900/50 pb-1.5">
+              <span class="text-purple-300 font-bold" data-i18n="subjectLabel2">المادة:</span>
+              <span class="text-white font-extrabold" data-i18n="subjectValue">اللغة العربية</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-purple-300 font-bold" data-i18n="classLabel2">الفصل:</span>
+              <span class="text-fuchsia-300 font-black">2/9</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- أسماء الطلاب الـ 5: النقر على أي اسم يفتح صفحته المخصصة فوراً -->
+        <div class="lg:col-span-7 gothic-card rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/30 pb-2 mb-3.5">
+            <h2 class="text-base sm:text-lg font-extrabold text-fuchsia-300 flex items-center gap-2">
+              <span>🕸️</span>
+              <span data-i18n="studentsRosterTitle">أسماء الطلاب الـ 5 (اضغط على أي اسم لفتح صفحته)</span>
+            </h2>
+            <span class="text-xs text-purple-300 font-bold" data-i18n="clickToReveal">انقر للكشف عن الصفحة</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" data-open-page="1" class="roster-student-btn text-start p-3 rounded-xl bg-purple-950/65 hover:bg-purple-800/55 border border-purple-400/35 hover:border-purple-200 transition flex items-center justify-between gap-2 cursor-pointer group">
+              <div>
+                <span class="text-xs font-extrabold text-fuchsia-300 block" data-i18n="pageNum1">صفحة 1 — المحور 1</span>
+                <span class="text-sm font-extrabold text-white group-hover:text-purple-200" data-i18n="student1">عبد الرحمن سمير محمد الجلدي</span>
+              </div>
+              <span class="text-purple-300 group-hover:scale-125 transition">➔</span>
+            </button>
+
+            <button type="button" data-open-page="2" class="roster-student-btn text-start p-3 rounded-xl bg-purple-950/65 hover:bg-purple-800/55 border border-purple-400/35 hover:border-purple-200 transition flex items-center justify-between gap-2 cursor-pointer group">
+              <div>
+                <span class="text-xs font-extrabold text-fuchsia-300 block" data-i18n="pageNum2">صفحة 2 — المحور 2</span>
+                <span class="text-sm font-extrabold text-white group-hover:text-purple-200" data-i18n="student2">عبد المجيد محمد عبد المجيد</span>
+              </div>
+              <span class="text-purple-300 group-hover:scale-125 transition">➔</span>
+            </button>
+
+            <button type="button" data-open-page="3" class="roster-student-btn text-start p-3 rounded-xl bg-purple-950/65 hover:bg-purple-800/55 border border-purple-400/35 hover:border-purple-200 transition flex items-center justify-between gap-2 cursor-pointer group">
+              <div>
+                <span class="text-xs font-extrabold text-fuchsia-300 block" data-i18n="pageNum3">صفحة 3 — المحور 3</span>
+                <span class="text-sm font-extrabold text-white group-hover:text-purple-200" data-i18n="student3">إسلام أحمد عبد الغفار</span>
+              </div>
+              <span class="text-purple-300 group-hover:scale-125 transition">➔</span>
+            </button>
+
+            <button type="button" data-open-page="4" class="roster-student-btn text-start p-3 rounded-xl bg-purple-950/65 hover:bg-purple-800/55 border border-purple-400/35 hover:border-purple-200 transition flex items-center justify-between gap-2 cursor-pointer group">
+              <div>
+                <span class="text-xs font-extrabold text-fuchsia-300 block" data-i18n="pageNum4">صفحة 4 — المحور 4</span>
+                <span class="text-sm font-extrabold text-white group-hover:text-purple-200" data-i18n="student4">عمر محمد إسماعيل</span>
+              </div>
+              <span class="text-purple-300 group-hover:scale-125 transition">➔</span>
+            </button>
+
+            <button type="button" data-open-page="5" class="roster-student-btn sm:col-span-2 text-start p-3 rounded-xl bg-purple-950/65 hover:bg-purple-800/55 border border-purple-400/35 hover:border-purple-200 transition flex items-center justify-between gap-2 cursor-pointer group">
+              <div>
+                <span class="text-xs font-extrabold text-fuchsia-300 block" data-i18n="pageNum5">صفحة 5 — المحور 5</span>
+                <span class="text-sm font-extrabold text-white group-hover:text-purple-200" data-i18n="student5">أحمد إيهاب</span>
+              </div>
+              <span class="text-purple-300 group-hover:scale-125 transition">➔</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط التنقل بين الصفحات الـ 6 التفاعلية (صفحات 1-5 للطلاب + صفحة 6 للمصادر) -->
+    <nav id="pages-nav" aria-label="الصفحات الست للبحث" class="no-print mb-6">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <button type="button" data-page="1" class="page-tab-btn active-tab rounded-2xl p-3 text-start cursor-pointer">
+          <div class="text-[11px] font-extrabold opacity-85" data-i18n="tab1Sub">صفحة 1 • المحور 1</div>
+          <div class="text-xs sm:text-sm font-black truncate" data-i18n="student1">عبد الرحمن سمير محمد الجلدي</div>
+        </button>
+
+        <button type="button" data-page="2" class="page-tab-btn rounded-2xl p-3 text-start cursor-pointer">
+          <div class="text-[11px] font-extrabold opacity-85" data-i18n="tab2Sub">صفحة 2 • المحور 2</div>
+          <div class="text-xs sm:text-sm font-black truncate" data-i18n="student2">عبد المجيد محمد عبد المجيد</div>
+        </button>
+
+        <button type="button" data-page="3" class="page-tab-btn rounded-2xl p-3 text-start cursor-pointer">
+          <div class="text-[11px] font-extrabold opacity-85" data-i18n="tab3Sub">صفحة 3 • المحور 3</div>
+          <div class="text-xs sm:text-sm font-black truncate" data-i18n="student3">إسلام أحمد عبد الغفار</div>
+        </button>
+
+        <button type="button" data-page="4" class="page-tab-btn rounded-2xl p-3 text-start cursor-pointer">
+          <div class="text-[11px] font-extrabold opacity-85" data-i18n="tab4Sub">صفحة 4 • المحور 4</div>
+          <div class="text-xs sm:text-sm font-black truncate" data-i18n="student4">عمر محمد إسماعيل</div>
+        </button>
+
+        <button type="button" data-page="5" class="page-tab-btn rounded-2xl p-3 text-start cursor-pointer">
+          <div class="text-[11px] font-extrabold opacity-85" data-i18n="tab5Sub">صفحة 5 • المحور 5</div>
+          <div class="text-xs sm:text-sm font-black truncate" data-i18n="student5">أحمد إيهاب</div>
+        </button>
+
+        <button type="button" data-page="6" class="page-tab-btn rounded-2xl p-3 text-start cursor-pointer">
+          <div class="text-[11px] font-extrabold opacity-85" data-i18n="tab6Sub">صفحة 6 • المراجع</div>
+          <div class="text-xs sm:text-sm font-black truncate" data-i18n="tab6Title">المصادر والمراجع</div>
+        </button>
+      </div>
+    </nav>
+
+    <!-- حاوية الصفحات الست (تُعرض الصفحة النشطة فقط، أو جميع الصفحات عند الطباعة) -->
+    <main id="pages-container" class="space-y-6">
+      <!-- صفحة 1: عبد الرحمن سمير محمد الجلدي -->
+      <article id="page-1" data-page-panel="1" class="research-page-panel gothic-frame gothic-card rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/35 pb-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-purple-900/80 text-purple-200 border border-purple-400/40 mb-2" data-i18n="p1Badge">
+              الصفحة 1 من 6 — المحور الأول
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-white" data-i18n="p1Heading">
+              أثر المنصات والمحتوى الرقمي العربي في تشكيل الوعي اللغوي لدى الشباب
+            </h2>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-black/60 border border-purple-400/40 text-xs sm:text-sm font-bold text-fuchsia-300">
+            <span data-i18n="preparedBy">إعداد:</span> <strong class="text-white" data-i18n="student1">عبد الرحمن سمير محمد الجلدي</strong>
+          </div>
+        </div>
+
+        <div id="page-1-body" class="research-prose space-y-5"></div>
+
+        <div class="no-print mt-8 pt-4 border-t border-purple-500/25 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-purple-300 font-bold" data-i18n="pageFooterNote1">صفحة 1 — مجموعة THEBEST | فصل 2/9</span>
+          <button type="button" data-open-page="2" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 hover:bg-purple-600 text-white cursor-pointer transition" data-i18n="nextToPage2">
+            الانتقال إلى صفحة 2 (عبد المجيد محمد عبد المجيد) ➔
+          </button>
+        </div>
+      </article>
+
+      <!-- صفحة 2: عبد المجيد محمد عبد المجيد -->
+      <article id="page-2" data-page-panel="2" class="research-page-panel gothic-frame gothic-card rounded-3xl p-5 sm:p-8 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/35 pb-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-purple-900/80 text-purple-200 border border-purple-400/40 mb-2" data-i18n="p2Badge">
+              الصفحة 2 من 6 — المحور الثاني
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-white" data-i18n="p2Heading">
+              مدى انعكاس استخدام وسائل التواصل الاجتماعي على تمسك الشباب بالتراث الثقافي
+            </h2>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-black/60 border border-purple-400/40 text-xs sm:text-sm font-bold text-fuchsia-300">
+            <span data-i18n="preparedBy">إعداد:</span> <strong class="text-white" data-i18n="student2">عبد المجيد محمد عبد المجيد</strong>
+          </div>
+        </div>
+
+        <div id="page-2-body" class="research-prose space-y-5"></div>
+
+        <div class="no-print mt-8 pt-4 border-t border-purple-500/25 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" data-open-page="1" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-950 hover:bg-purple-900 text-purple-200 border border-purple-500/40 cursor-pointer transition" data-i18n="prevToPage1">
+            ⬅ صفحة 1
+          </button>
+          <button type="button" data-open-page="3" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 hover:bg-purple-600 text-white cursor-pointer transition" data-i18n="nextToPage3">
+            الانتقال إلى صفحة 3 (إسلام أحمد عبد الغفار) ➔
+          </button>
+        </div>
+      </article>
+
+      <!-- صفحة 3: إسلام أحمد عبد الغفار -->
+      <article id="page-3" data-page-panel="3" class="research-page-panel gothic-frame gothic-card rounded-3xl p-5 sm:p-8 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/35 pb-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-purple-900/80 text-purple-200 border border-purple-400/40 mb-2" data-i18n="p3Badge">
+              الصفحة 3 من 6 — المحور الثالث
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-white" data-i18n="p3Heading">
+              دور أدوات التعليم الإلكتروني في تعزيز الشغف باللغة العربية والهوية الوطنية
+            </h2>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-black/60 border border-purple-400/40 text-xs sm:text-sm font-bold text-fuchsia-300">
+            <span data-i18n="preparedBy">إعداد:</span> <strong class="text-white" data-i18n="student3">إسلام أحمد عبد الغفار</strong>
+          </div>
+        </div>
+
+        <div id="page-3-body" class="research-prose space-y-5"></div>
+
+        <div class="no-print mt-8 pt-4 border-t border-purple-500/25 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" data-open-page="2" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-950 hover:bg-purple-900 text-purple-200 border border-purple-500/40 cursor-pointer transition" data-i18n="prevToPage2">
+            ⬅ صفحة 2
+          </button>
+          <button type="button" data-open-page="4" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 hover:bg-purple-600 text-white cursor-pointer transition" data-i18n="nextToPage4">
+            الانتقال إلى صفحة 4 (عمر محمد إسماعيل) ➔
+          </button>
+        </div>
+      </article>
+
+      <!-- صفحة 4: عمر محمد إسماعيل -->
+      <article id="page-4" data-page-panel="4" class="research-page-panel gothic-frame gothic-card rounded-3xl p-5 sm:p-8 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/35 pb-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-purple-900/80 text-purple-200 border border-purple-400/40 mb-2" data-i18n="p4Badge">
+              الصفحة 4 من 6 — المحور الرابع
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-white" data-i18n="p4Heading">
+              التحديات اللغوية والثقافية الناتجة عن الانغماس في الفضاء الرقمي العالمي
+            </h2>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-black/60 border border-purple-400/40 text-xs sm:text-sm font-bold text-fuchsia-300">
+            <span data-i18n="preparedBy">إعداد:</span> <strong class="text-white" data-i18n="student4">عمر محمد إسماعيل</strong>
+          </div>
+        </div>
+
+        <div id="page-4-body" class="research-prose space-y-5"></div>
+
+        <div class="no-print mt-8 pt-4 border-t border-purple-500/25 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" data-open-page="3" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-950 hover:bg-purple-900 text-purple-200 border border-purple-500/40 cursor-pointer transition" data-i18n="prevToPage3">
+            ⬅ صفحة 3
+          </button>
+          <button type="button" data-open-page="5" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 hover:bg-purple-600 text-white cursor-pointer transition" data-i18n="nextToPage5">
+            الانتقال إلى صفحة 5 (أحمد إيهاب) ➔
+          </button>
+        </div>
+      </article>
+
+      <!-- صفحة 5: أحمد إيهاب -->
+      <article id="page-5" data-page-panel="5" class="research-page-panel gothic-frame gothic-card rounded-3xl p-5 sm:p-8 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/35 pb-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-purple-900/80 text-purple-200 border border-purple-400/40 mb-2" data-i18n="p5Badge">
+              الصفحة 5 من 6 — المحور الخامس
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-white" data-i18n="p5Heading">
+              آليات ومقترحات رقمية مبتكرة لاستثمار التقنية في ترسيخ الهوية واللغة الوطنية لدى النشء
+            </h2>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-black/60 border border-purple-400/40 text-xs sm:text-sm font-bold text-fuchsia-300">
+            <span data-i18n="preparedBy">إعداد:</span> <strong class="text-white" data-i18n="student5">أحمد إيهاب</strong>
+          </div>
+        </div>
+
+        <div id="page-5-body" class="research-prose space-y-5"></div>
+
+        <div class="no-print mt-8 pt-4 border-t border-purple-500/25 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" data-open-page="4" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-950 hover:bg-purple-900 text-purple-200 border border-purple-500/40 cursor-pointer transition" data-i18n="prevToPage4">
+            ⬅ صفحة 4
+          </button>
+          <button type="button" data-open-page="6" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 hover:bg-purple-600 text-white cursor-pointer transition" data-i18n="nextToPage6">
+            الانتقال إلى صفحة 6 (المصادر والمراجع) ➔
+          </button>
+        </div>
+      </article>
+
+      <!-- صفحة 6: المصادر والمراجع -->
+      <article id="page-6" data-page-panel="6" class="research-page-panel gothic-frame gothic-card rounded-3xl p-5 sm:p-8 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/35 pb-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-purple-900/80 text-purple-200 border border-purple-400/40 mb-2" data-i18n="p6Badge">
+              الصفحة 6 من 6 — التوثيق العلمي
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-white" data-i18n="p6Heading">
+              المصادر والمراجع العلمية المعتمدة
+            </h2>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-black/60 border border-purple-400/40 text-xs sm:text-sm font-bold text-fuchsia-300">
+            <span data-i18n="groupLabel">مجموعة:</span> <strong class="text-white">THEBEST</strong>
+          </div>
+        </div>
+
+        <div id="page-6-body" class="research-prose space-y-4"></div>
+
+        <div class="no-print mt-8 pt-4 border-t border-purple-500/25 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" data-open-page="5" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-950 hover:bg-purple-900 text-purple-200 border border-purple-500/40 cursor-pointer transition" data-i18n="prevToPage5">
+            ⬅ صفحة 5
+          </button>
+          <button type="button" data-open-page="1" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-700 hover:bg-purple-600 text-white cursor-pointer transition" data-i18n="backToPage1">
+            العودة إلى صفحة 1 ➔
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <!-- قسم مساعد الذكاء الاصطناعي التفاعلي + قسم التواصل المباشر مع الدشاش -->
+    <section class="no-print grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8">
+      <!-- مساعد الذكاء الاصطناعي -->
+      <div id="ai-widget-container" class="lg:col-span-7 gothic-frame gothic-card rounded-3xl p-5 sm:p-6 flex flex-col">
+        <div class="flex items-center justify-between gap-2 border-b border-purple-500/30 pb-3.5 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-900 border border-purple-300/50 flex items-center justify-center text-xl shadow-[0_0_20px_rgba(168,85,247,0.45)]">
+              🔮
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-white" data-i18n="aiTitle">مساعد الذكاء الاصطناعي — عالم THEBEST</h3>
+              <p class="text-xs text-purple-300" data-i18n="aiSubtitle">يجيب عن أسئلتك حول المحاور الخمسة، الطلاب، المدرسة، والدشاش</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-400/30" data-i18n="aiOnline">متصل</span>
+        </div>
+
+        <!-- أسئلة سريعة مقترحة -->
+        <div class="flex flex-wrap gap-2 mb-3.5">
+          <button type="button" class="ai-quick-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-950/90 hover:bg-purple-800/70 text-purple-200 border border-purple-500/35 cursor-pointer transition" data-q="leader">
+            <span data-i18n="qLeader">من هو الدشاش ومصمم الموقع؟</span>
+          </button>
+          <button type="button" class="ai-quick-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-950/90 hover:bg-purple-800/70 text-purple-200 border border-purple-500/35 cursor-pointer transition" data-q="students">
+            <span data-i18n="qStudents">من هم الطلاب الـ 5 ومحاورهم؟</span>
+          </button>
+          <button type="button" class="ai-quick-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-950/90 hover:bg-purple-800/70 text-purple-200 border border-purple-500/35 cursor-pointer transition" data-q="school">
+            <span data-i18n="qSchool">ما بيانات المدرسة والفصل؟</span>
+          </button>
+          <button type="button" class="ai-quick-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-950/90 hover:bg-purple-800/70 text-purple-200 border border-purple-500/35 cursor-pointer transition" data-q="research">
+            <span data-i18n="qResearch">ملخص عن التغيرات الرقمية والهوية</span>
+          </button>
+        </div>
+
+        <!-- سجل المحادثة -->
+        <div id="ai-chat-messages" class="flex-1 min-h-[220px] max-h-[320px] overflow-y-auto space-y-3 p-3.5 rounded-2xl bg-black/55 border border-purple-500/25 mb-4"></div>
+
+        <!-- نموذج إدخال السؤال -->
+        <form id="ai-chat-form" class="flex items-center gap-2">
+          <input id="ai-input" type="text" required
+                 class="flex-1 px-4 py-2.5 rounded-xl bg-purple-950/70 border border-purple-400/40 text-white placeholder-purple-300/60 text-sm focus:outline-none focus:border-purple-200"
+                 data-i18n-placeholder="aiPlaceholder"
+                 placeholder="اكتب سؤالك هنا ليُجيب مساعد الذكاء الاصطناعي..." />
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-purple-600 to-fuchsia-700 hover:from-purple-500 hover:to-fuchsia-600 text-white border border-purple-300/50 cursor-pointer transition">
+            <span data-i18n="aiSend">إرسال</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- التواصل مع الدشاش عبر البريد الإلكتروني (يعمل من أي جهاز) -->
+      <div id="mail-contact-section" class="lg:col-span-5 gothic-frame gothic-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 border-b border-purple-500/30 pb-3.5 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-fuchsia-700 to-purple-950 border border-purple-300/50 flex items-center justify-center text-xl shadow-[0_0_20px_rgba(192,132,252,0.4)]">
+              ✉️
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-white" data-i18n="mailTitle">التواصل مع الدشاش (EL DASHASH)</h3>
+              <p class="text-xs text-purple-300" data-i18n="mailSubtitle">إرسال رسالة عبر البريد الإلكتروني من أي هاتف أو حاسوب أو جهاز لوحي</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-black/55 border border-purple-500/30 mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-mono font-bold text-fuchsia-300 select-all">abdelrhmansamirmohammed@gmail.com</span>
+            <button id="copy-email-btn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-purple-800/80 hover:bg-purple-700 text-white border border-purple-300/40 cursor-pointer transition">
+              <span data-i18n="copyEmail">نسخ البريد</span>
+            </button>
+          </div>
+          <p id="copy-email-feedback" class="text-xs text-emerald-300 font-bold mb-2 hidden"></p>
+
+          <form id="dashash-mail-form" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-purple-200 mb-1" data-i18n="senderNameLabel">اسمك / صفتك</label>
+              <input id="mail-sender-name" type="text" required
+                     class="w-full px-3.5 py-2 rounded-xl bg-purple-950/70 border border-purple-400/35 text-white text-sm focus:outline-none focus:border-purple-200"
+                     data-i18n-placeholder="senderNamePlaceholder"
+                     placeholder="مثال: أستاذ لغة عربية / طالب / زائر" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-purple-200 mb-1" data-i18n="mailSubjectLabel">موضوع الرسالة</label>
+              <input id="mail-subject" type="text" required
+                     class="w-full px-3.5 py-2 rounded-xl bg-purple-950/70 border border-purple-400/35 text-white text-sm focus:outline-none focus:border-purple-200"
+                     data-i18n-placeholder="mailSubjectPlaceholder"
+                     placeholder="رسالة إلى الدشاش — بحث التغيرات الرقمية والهوية" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-purple-200 mb-1" data-i18n="mailBodyLabel">نص الرسالة</label>
+              <textarea id="mail-body" rows="3" required
+                        class="w-full px-3.5 py-2 rounded-xl bg-purple-950/70 border border-purple-400/35 text-white text-sm focus:outline-none focus:border-purple-200"
+                        data-i18n-placeholder="mailBodyPlaceholder"
+                        placeholder="اكتب رسالتك هنا وسنجهز فتح تطبيق البريد على جهازك فوراً..."></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button type="submit" class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-purple-600 via-fuchsia-700 to-purple-800 hover:from-purple-500 hover:to-fuchsia-600 text-white border border-purple-300/50 shadow-[0_0_18px_rgba(168,85,247,0.45)] cursor-pointer transition">
+                <span data-i18n="sendViaMailApp">إرسال عبر البريد الإلكتروني (Mail)</span>
+              </button>
+              <a id="direct-mailto-link" href="mailto:abdelrhmansamirmohammed@gmail.com"
+                 class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-purple-950 hover:bg-purple-900 text-purple-200 border border-purple-400/40 transition">
+                <span data-i18n="directMail">بريد مباشر</span>
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- تذييل الموقع مع عبارة الختام المطلوبة: أهلا بيك في عالم الدشاش -->
+    <footer class="gothic-frame gothic-card rounded-3xl p-6 sm:p-8 mt-8 text-center">
+      <p class="text-xs sm:text-sm text-purple-300 font-bold mb-2" data-i18n="footerMeta">
+        مجموعة THEBEST • مدرسة محلة الدمنة الثانوية المشتركة • إدارة شرق المنصورة • محافظة الدقهلية • فصل 2/9
+      </p>
+      <p class="eerie-title text-2xl sm:text-4xl font-black text-white mt-2" data-i18n="closingPhrase">
+        أهلا بيك في عالم الدشاش
+      </p>
+      <p class="text-xs text-purple-300/80 mt-2">
+        © THEBESTWORLD — EL DASHASH (عبد الرحمن سمير محمد) • abdelrhmansamirmohammed@gmail.com
+      </p>
+    </footer>
+  </div>
+
+  <!-- نافذة سجل الزوار ومعرفتهم -->
+  <div id="visitor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="gothic-frame gothic-card rounded-3xl max-w-xl w-full p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-purple-500/35 pb-3 mb-4">
+        <h3 class="text-lg font-black text-white flex items-center gap-2">
+          <span>👁️</span>
+          <span data-i18n="visitorModalTitle">عداد الزوار وسجل معرفتهم — عالم THEBEST</span>
+        </h3>
+        <button id="close-visitor-btn" type="button" class="px-3 py-1 rounded-xl bg-purple-950 hover:bg-purple-800 text-purple-200 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="p-3.5 rounded-2xl bg-black/60 border border-purple-500/30 text-center">
+          <div class="text-xs text-purple-300 font-bold" data-i18n="totalVisitsLabel">إجمالي مرات الدخول</div>
+          <div id="modal-total-visits" class="text-2xl font-black text-fuchsia-300 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-black/60 border border-purple-500/30 text-center">
+          <div class="text-xs text-purple-300 font-bold" data-i18n="knownVisitorsCountLabel">الزوار المسجلون بمعرفتهم</div>
+          <div id="modal-known-count" class="text-2xl font-black text-purple-200 mt-1">0</div>
+        </div>
+      </div>
+
+      <form id="visitor-checkin-form" class="space-y-3 mb-5 p-4 rounded-2xl bg-purple-950/45 border border-purple-500/30">
+        <div class="text-xs sm:text-sm font-extrabold text-fuchsia-300" data-i18n="registerYourVisit">سجّل اسمك وصفتك / معرفتك ضمن زوار عالم THEBEST:</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="visitor-name-input" type="text" required
+                 class="px-3.5 py-2 rounded-xl bg-black/60 border border-purple-400/40 text-white text-sm focus:outline-none focus:border-purple-200"
+                 data-i18n-placeholder="visitorNamePlaceholder"
+                 placeholder="الاسم (مثال: أ. محمود / زائر)" />
+          <input id="visitor-relation-input" type="text" required
+                 class="px-3.5 py-2 rounded-xl bg-black/60 border border-purple-400/40 text-white text-sm focus:outline-none focus:border-purple-200"
+                 data-i18n-placeholder="visitorRelationPlaceholder"
+                 placeholder="صفتك / معرفتك (معلم، طالب، زائر...)" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-600 hover:bg-purple-500 text-white border border-purple-200/50 cursor-pointer transition" data-i18n="saveVisitorBtn">
+          حفظ تسجيلي في سجل الزوار
+        </button>
+      </form>
+
+      <div>
+        <h4 class="text-xs sm:text-sm font-extrabold text-purple-200 mb-2.5" data-i18n="knownVisitorsListTitle">قائمة الزوار ومعرفتهم:</h4>
+        <ul id="known-visitors-list" class="space-y-2 text-xs sm:text-sm"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- واجهة الدخول القوطية المرعبة الفاخرة: WELCOME TO THE BEST WORLD. -->
+  <div id="entrance-gate-overlay"
+       class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-md transition-all duration-500"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="gate-main-title">
+    <div class="gothic-frame gothic-card rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/90 border border-purple-400/50 text-purple-200 text-xs sm:text-sm font-extrabold mb-4">
+        <span>🦇</span>
+        <span data-i18n="groupBadge">مجموعة THEBEST — عالم THEBEST</span>
+      </div>
+
+      <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-fuchsia-300 font-extrabold mb-2" data-i18n="gateSubKicker">
+        ✦ بوابة الدخول القوطية — EL DASHASH ✦
+      </p>
+
+      <h2 id="gate-main-title" class="eerie-title font-gothic text-2xl sm:text-4xl lg:text-5xl font-black text-white mb-3 leading-tight" data-i18n="gateWelcomeTitle">
+        WELCOME TO THE BEST WORLD.
+      </h2>
+
+      <p class="text-xl sm:text-2xl font-black text-purple-200 mb-3" data-i18n="welcomeBanner">
+        أهلا بيك في THEBESTWORLD
+      </p>
+
+      <p class="text-xs sm:text-sm text-purple-300/90 max-w-xl mx-auto mb-6 leading-relaxed" data-i18n="gateDesc">
+        بحث اللغة العربية: التغيرات الرقمية والهوية — إعداد طلاب مجموعة THEBEST (فصل 2/9) بمدرسة محلة الدمنة الثانوية المشتركة، إدارة شرق المنصورة، محافظة الدقهلية.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-5">
+        <button id="enter-world-btn" type="button"
+                class="px-7 py-3.5 rounded-2xl text-sm sm:text-base font-black bg-gradient-to-r from-purple-600 via-fuchsia-700 to-purple-900 hover:from-purple-500 hover:to-fuchsia-600 text-white border border-purple-200/70 shadow-[0_0_28px_rgba(168,85,247,0.7)] cursor-pointer transition transform hover:scale-[1.02]">
+          <span data-i18n="enterWorldBtn">الدخول إلى عالم THEBEST الآن ➔</span>
+        </button>
+      </div>
+
+      <div class="text-xs text-purple-300/80 border-t border-purple-500/25 pt-4 flex flex-wrap items-center justify-center gap-2">
+        <span data-i18n="leaderRole">ليدر المجموعة ومصمم الموقع</span>:
+        <strong class="text-white" data-i18n="leaderName">عبد الرحمن سمير محمد</strong>
+        <span class="font-gothic text-fuchsia-300 font-bold">(EL DASHASH)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- زر صغير لإعادة فتح واجهة الدخول في أي وقت -->
+  <button id="reopen-gate-btn" type="button"
+          class="no-print fixed bottom-5 start-5 z-40 px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-purple-950/90 hover:bg-purple-800 text-purple-100 border border-purple-400/50 shadow-[0_0_20px_rgba(168,85,247,0.45)] cursor-pointer transition flex items-center gap-1.5">
+    <span>🚪</span>
+    <span data-i18n="reopenGateBtn">واجهة الدخول</span>
+  </button>
+
+  <script>
+    // =========================================================================
+    // 1. قاموس الترجمة الكامل لـ 4 لغات (العربية افتراضياً + الإنجليزية + الفرنسية + الإسبانية)
+    // =========================================================================
+    const TRANSLATIONS = {
+      ar: {
+        docTitle: 'عالم THEBEST | التغيرات الرقمية والهوية — EL DASHASH',
+        gateSubKicker: '✦ بوابة الدخول القوطية — EL DASHASH ✦',
+        gateWelcomeTitle: 'WELCOME TO THE BEST WORLD.',
+        gateDesc: 'بحث اللغة العربية: التغيرات الرقمية والهوية — إعداد طلاب مجموعة THEBEST (فصل 2/9) بمدرسة محلة الدمنة الثانوية المشتركة، إدارة شرق المنصورة، محافظة الدقهلية.',
+        enterWorldBtn: 'الدخول إلى عالم THEBEST الآن ➔',
+        reopenGateBtn: 'واجهة الدخول',
+        langLabel: 'اللغة / Language:',
+        visitorsBadge: 'الزوار:',
+        soundOn: 'أجواء مرعبة: مفعّلة',
+        soundOff: 'أجواء مرعبة: صامتة',
+        contactDashash: 'مراسلة الدشاش',
+        printPdf: 'طباعة / حفظ PDF',
+        groupBadge: 'مجموعة THEBEST — عالم THEBEST',
+        subjectLabel: 'المادة:',
+        subjectLabel2: 'المادة:',
+        subjectValue: 'اللغة العربية',
+        classLabel: 'الفصل:',
+        classLabel2: 'الفصل:',
+        eerieSubKicker: '✦ البوابة القوطية للبحث اللغوي والثقافي ✦',
+        welcomeBanner: 'أهلا بيك في THEBESTWORLD',
+        researchMainTitle: 'بحث اللغة العربية: التغيرات الرقمية والهوية في الفضاء الشبكي المعاصر',
+        researchDesc: 'منصة بحثية تفاعلية من 6 صفحات تضم محاور الطلاب الخمسة وصفحة المصادر والمراجع، ضمن أجواء بنفسجية وسوداء مرعبة فاخرة.',
+        leaderRole: 'ليدر المجموعة ومصمم الموقع',
+        leaderName: 'عبد الرحمن سمير محمد',
+        leaderNote: 'قائد فريق مجموعة THEBEST ومصمم تجربة عالم THEBEST التفاعلية — للتواصل المباشر: abdelrhmansamirmohammed@gmail.com',
+        schoolInfoTitle: 'بيانات الغلاف المدرسي',
+        govLabel: 'المحافظة:',
+        govValue: 'محافظة الدقهلية',
+        adminLabel: 'الإدارة التعليمية:',
+        adminValue: 'إدارة شرق المنصورة',
+        schoolLabel: 'المدرسة:',
+        schoolValue: 'مدرسة محلة الدمنة الثانوية المشتركة',
+        studentsRosterTitle: 'أسماء الطلاب الـ 5 (اضغط على أي اسم لفتح صفحته)',
+        clickToReveal: 'انقر للكشف عن الصفحة',
+        student1: 'عبد الرحمن سمير محمد الجلدي',
+        student2: 'عبد المجيد محمد عبد المجيد',
+        student3: 'إسلام أحمد عبد الغفار',
+        student4: 'عمر محمد إسماعيل',
+        student5: 'أحمد إيهاب',
+        pageNum1: 'صفحة 1 — المحور 1',
+        pageNum2: 'صفحة 2 — المحور 2',
+        pageNum3: 'صفحة 3 — المحور 3',
+        pageNum4: 'صفحة 4 — المحور 4',
+        pageNum5: 'صفحة 5 — المحور 5',
+        tab1Sub: 'صفحة 1 • المحور 1',
+        tab2Sub: 'صفحة 2 • المحور 2',
+        tab3Sub: 'صفحة 3 • المحور 3',
+        tab4Sub: 'صفحة 4 • المحور 4',
+        tab5Sub: 'صفحة 5 • المحور 5',
+        tab6Sub: 'صفحة 6 • المراجع',
+        tab6Title: 'المصادر والمراجع',
+        preparedBy: 'إعداد:',
+        groupLabel: 'مجموعة:',
+        p1Badge: 'الصفحة 1 من 6 — المحور الأول',
+        p1Heading: 'أثر المنصات والمحتوى الرقمي العربي في تشكيل الوعي اللغوي لدى الشباب',
+        p2Badge: 'الصفحة 2 من 6 — المحور الثاني',
+        p2Heading: 'مدى انعكاس استخدام وسائل التواصل الاجتماعي على تمسك الشباب بالتراث الثقافي',
+        p3Badge: 'الصفحة 3 من 6 — المحور الثالث',
+        p3Heading: 'دور أدوات التعليم الإلكتروني في تعزيز الشغف باللغة العربية والهوية الوطنية',
+        p4Badge: 'الصفحة 4 من 6 — المحور الرابع',
+        p4Heading: 'التحديات اللغوية والثقافية الناتجة عن الانغماس في الفضاء الرقمي العالمي',
+        p5Badge: 'الصفحة 5 من 6 — المحور الخامس',
+        p5Heading: 'آليات ومقترحات رقمية مبتكرة لاستثمار التقنية في ترسيخ الهوية واللغة الوطنية لدى النشء',
+        p6Badge: 'الصفحة 6 من 6 — التوثيق العلمي',
+        p6Heading: 'المصادر والمراجع العلمية المعتمدة',
+        pageFooterNote1: 'صفحة 1 — مجموعة THEBEST | فصل 2/9',
+        nextToPage2: 'الانتقال إلى صفحة 2 (عبد المجيد محمد عبد المجيد) ➔',
+        prevToPage1: '⬅ صفحة 1',
+        nextToPage3: 'الانتقال إلى صفحة 3 (إسلام أحمد عبد الغفار) ➔',
+        prevToPage2: '⬅ صفحة 2',
+        nextToPage4: 'الانتقال إلى صفحة 4 (عمر محمد إسماعيل) ➔',
+        prevToPage3: '⬅ صفحة 3',
+        nextToPage5: 'الانتقال إلى صفحة 5 (أحمد إيهاب) ➔',
+        prevToPage4: '⬅ صفحة 4',
+        nextToPage6: 'الانتقال إلى صفحة 6 (المصادر والمراجع) ➔',
+        prevToPage5: '⬅ صفحة 5',
+        backToPage1: 'العودة إلى صفحة 1 ➔',
+        aiTitle: 'مساعد الذكاء الاصطناعي — عالم THEBEST',
+        aiSubtitle: 'يجيب عن أسئلتك حول المحاور الخمسة، الطلاب، المدرسة، والدشاش',
+        aiOnline: 'متصل',
+        qLeader: 'من هو الدشاش ومصمم الموقع؟',
+        qStudents: 'من هم الطلاب الـ 5 ومحاورهم؟',
+        qSchool: 'ما بيانات المدرسة والفصل؟',
+        qResearch: 'ملخص عن التغيرات الرقمية والهوية',
+        aiPlaceholder: 'اكتب سؤالك هنا ليُجيب مساعد الذكاء الاصطناعي...',
+        aiSend: 'إرسال',
+        aiGreeting: 'أهلا بيك في THEBESTWORLD! أنا مساعد الذكاء الاصطناعي الخاص بعالم THEBEST. اسألني عن أي محور من المحاور الخمسة، أو أسماء الطلاب، أو المدرسة والفصل، أو كيفية التواصل مع الدشاش (EL DASHASH).',
+        mailTitle: 'التواصل مع الدشاش (EL DASHASH)',
+        mailSubtitle: 'إرسال رسالة عبر البريد الإلكتروني من أي هاتف أو حاسوب أو جهاز لوحي',
+        copyEmail: 'نسخ البريد',
+        copiedMsg: 'تم نسخ البريد الإلكتروني: abdelrhmansamirmohammed@gmail.com',
+        senderNameLabel: 'اسمك / صفتك',
+        senderNamePlaceholder: 'مثال: أستاذ لغة عربية / طالب / زائر',
+        mailSubjectLabel: 'موضوع الرسالة',
+        mailSubjectPlaceholder: 'رسالة إلى الدشاش — بحث التغيرات الرقمية والهوية',
+        mailBodyLabel: 'نص الرسالة',
+        mailBodyPlaceholder: 'اكتب رسالتك هنا وسنجهز فتح تطبيق البريد على جهازك فوراً...',
+        sendViaMailApp: 'إرسال عبر البريد الإلكتروني (Mail)',
+        directMail: 'بريد مباشر',
+        footerMeta: 'مجموعة THEBEST • مدرسة محلة الدمنة الثانوية المشتركة • إدارة شرق المنصورة • محافظة الدقهلية • فصل 2/9',
+        closingPhrase: 'أهلا بيك في عالم الدشاش',
+        visitorModalTitle: 'عداد الزوار وسجل معرفتهم — عالم THEBEST',
+        totalVisitsLabel: 'إجمالي مرات الدخول',
+        knownVisitorsCountLabel: 'الزوار المسجلون بمعرفتهم',
+        registerYourVisit: 'سجّل اسمك وصفتك / معرفتك ضمن زوار عالم THEBEST:',
+        visitorNamePlaceholder: 'الاسم (مثال: أ. محمود / زائر)',
+        visitorRelationPlaceholder: 'صفتك / معرفتك (معلم، طالب، زائر...)',
+        saveVisitorBtn: 'حفظ تسجيلي في سجل الزوار',
+        knownVisitorsListTitle: 'قائمة الزوار ومعرفتهم:'
+      },
+      en: {
+        docTitle: 'THEBESTWORLD | Digital Changes & Identity — EL DASHASH',
+        gateSubKicker: '✦ Gothic Entrance Gate — EL DASHASH ✦',
+        gateWelcomeTitle: 'WELCOME TO THE BEST WORLD.',
+        gateDesc: 'Arabic Language Research: Digital Changes & Identity — Prepared by THEBEST Group (Class 2/9), Mahalla Damana Joint Secondary School, East Mansoura, Dakahlia.',
+        enterWorldBtn: 'Enter THEBESTWORLD Now ➔',
+        reopenGateBtn: 'Entrance Gate',
+        langLabel: 'Language:',
+        visitorsBadge: 'Visitors:',
+        soundOn: 'Horror Ambience: ON',
+        soundOff: 'Horror Ambience: MUTED',
+        contactDashash: 'Contact EL DASHASH',
+        printPdf: 'Print / Save PDF',
+        groupBadge: 'THEBEST Group — THEBESTWORLD',
+        subjectLabel: 'Subject:',
+        subjectLabel2: 'Subject:',
+        subjectValue: 'Arabic Language',
+        classLabel: 'Class:',
+        classLabel2: 'Class:',
+        eerieSubKicker: '✦ Gothic Portal for Linguistic & Cultural Research ✦',
+        welcomeBanner: 'Welcome to THEBESTWORLD',
+        researchMainTitle: 'Arabic Research: Digital Changes & Identity in the Networked Space',
+        researchDesc: 'An interactive 6-page research platform covering 5 student chapters plus Sources & References in a luxurious purple-black gothic horror aesthetic.',
+        leaderRole: 'Group Leader & Website Designer',
+        leaderName: 'Abdelrahman Samir Mohamed',
+        leaderNote: 'Leader of THEBEST Group & designer of THEBESTWORLD — Direct Email: abdelrhmansamirmohammed@gmail.com',
+        schoolInfoTitle: 'School Cover Metadata',
+        govLabel: 'Governorate:',
+        govValue: 'Dakahlia Governorate',
+        adminLabel: 'Educational Directorate:',
+        adminValue: 'East Mansoura Directorate',
+        schoolLabel: 'School:',
+        schoolValue: 'Mahalla Damana Joint Secondary School',
+        studentsRosterTitle: 'The 5 Students (Click any name to open their page)',
+        clickToReveal: 'Click to reveal page',
+        student1: 'Abdelrahman Samir Mohamed El-Geldy',
+        student2: 'Abdelmaguid Mohamed Abdelmaguid',
+        student3: 'Islam Ahmed Abdelghaffar',
+        student4: 'Omar Mohamed Ismail',
+        student5: 'Ahmed Ehab',
+        pageNum1: 'Page 1 — Chapter 1',
+        pageNum2: 'Page 2 — Chapter 2',
+        pageNum3: 'Page 3 — Chapter 3',
+        pageNum4: 'Page 4 — Chapter 4',
+        pageNum5: 'Page 5 — Chapter 5',
+        tab1Sub: 'Page 1 • Ch. 1',
+        tab2Sub: 'Page 2 • Ch. 2',
+        tab3Sub: 'Page 3 • Ch. 3',
+        tab4Sub: 'Page 4 • Ch. 4',
+        tab5Sub: 'Page 5 • Ch. 5',
+        tab6Sub: 'Page 6 • Sources',
+        tab6Title: 'Sources & References',
+        preparedBy: 'Prepared by:',
+        groupLabel: 'Group:',
+        p1Badge: 'Page 1 of 6 — Chapter 1',
+        p1Heading: 'Impact of Arabic Digital Platforms & Content on Youth Linguistic Awareness',
+        p2Badge: 'Page 2 of 6 — Chapter 2',
+        p2Heading: 'Reflection of Social Media Usage on Youth Attachment to Cultural Heritage',
+        p3Badge: 'Page 3 of 6 — Chapter 3',
+        p3Heading: 'Role of E-Learning Tools in Strengthening Passion for Arabic & National Identity',
+        p4Badge: 'Page 4 of 6 — Chapter 4',
+        p4Heading: 'Linguistic & Cultural Challenges of Immersion in the Global Digital Space',
+        p5Badge: 'Page 5 of 6 — Chapter 5',
+        p5Heading: 'Innovative Digital Mechanisms to Anchor National Identity & Language in Youth',
+        p6Badge: 'Page 6 of 6 — References',
+        p6Heading: 'Academic Sources & References',
+        pageFooterNote1: 'Page 1 — THEBEST Group | Class 2/9',
+        nextToPage2: 'Go to Page 2 (Abdelmaguid Mohamed Abdelmaguid) ➔',
+        prevToPage1: '⬅ Page 1',
+        nextToPage3: 'Go to Page 3 (Islam Ahmed Abdelghaffar) ➔',
+        prevToPage2: '⬅ Page 2',
+        nextToPage4: 'Go to Page 4 (Omar Mohamed Ismail) ➔',
+        prevToPage3: '⬅ Page 3',
+        nextToPage5: 'Go to Page 5 (Ahmed Ehab) ➔',
+        prevToPage4: '⬅ Page 4',
+        nextToPage6: 'Go to Page 6 (Sources & References) ➔',
+        prevToPage5: '⬅ Page 5',
+        backToPage1: 'Back to Page 1 ➔',
+        aiTitle: 'AI Assistant — THEBESTWORLD',
+        aiSubtitle: 'Answers questions about the 5 chapters, students, school, and EL DASHASH',
+        aiOnline: 'Online',
+        qLeader: 'Who is EL DASHASH & designer?',
+        qStudents: 'Who are the 5 students & topics?',
+        qSchool: 'What are the school & class details?',
+        qResearch: 'Summary of Digital Changes & Identity',
+        aiPlaceholder: 'Ask the AI assistant anything about this research...',
+        aiSend: 'Send',
+        aiGreeting: 'Welcome to THEBESTWORLD! I am the AI assistant for THEBESTWORLD. Ask me about any of the 5 chapters, the 5 students, the school/class (2/9), or contacting EL DASHASH.',
+        mailTitle: 'Contact EL DASHASH (الدشاش)',
+        mailSubtitle: 'Send an email from any phone, computer, or tablet',
+        copyEmail: 'Copy Email',
+        copiedMsg: 'Email copied: abdelrhmansamirmohammed@gmail.com',
+        senderNameLabel: 'Your Name / Role',
+        senderNamePlaceholder: 'e.g., Arabic Teacher / Student / Visitor',
+        mailSubjectLabel: 'Subject',
+        mailSubjectPlaceholder: 'Message to EL DASHASH — Digital Changes & Identity',
+        mailBodyLabel: 'Message Body',
+        mailBodyPlaceholder: 'Write your message to open your email client with details ready...',
+        sendViaMailApp: 'Send via Email (Mail)',
+        directMail: 'Direct Mail',
+        footerMeta: 'THEBEST Group • Mahalla Damana Joint Secondary School • East Mansoura • Dakahlia • Class 2/9',
+        closingPhrase: 'Welcome to EL DASHASH World — أهلا بيك في عالم الدشاش',
+        visitorModalTitle: 'Visitor Counter & Known Visitors Log — THEBESTWORLD',
+        totalVisitsLabel: 'Total Visits',
+        knownVisitorsCountLabel: 'Registered Visitors',
+        registerYourVisit: 'Register your name and affiliation/connection to THEBESTWORLD:',
+        visitorNamePlaceholder: 'Name (e.g., Mr. Mahmoud / Visitor)',
+        visitorRelationPlaceholder: 'Affiliation (Teacher, Student, Guest...)',
+        saveVisitorBtn: 'Save to Visitor Log',
+        knownVisitorsListTitle: 'Visitors & Their Affiliation:'
+      },
+      fr: {
+        docTitle: 'THEBESTWORLD | Changements Numériques & Identité — EL DASHASH',
+        gateSubKicker: '✦ Portail d’Entrée Gothique — EL DASHASH ✦',
+        gateWelcomeTitle: 'WELCOME TO THE BEST WORLD.',
+        gateDesc: 'Recherche en Langue Arabe : Changements Numériques et Identité — Groupe THEBEST (Classe 2/9), Lycée Mixte de Mahalla Damana, Mansoura Est, Dakahlia.',
+        enterWorldBtn: 'Entrer dans THEBESTWORLD ➔',
+        reopenGateBtn: 'Portail d’entrée',
+        langLabel: 'Langue :',
+        visitorsBadge: 'Visiteurs :',
+        soundOn: 'Ambiance Horreur : ACTIVÉE',
+        soundOff: 'Ambiance Horreur : MUETTE',
+        contactDashash: 'Contacter EL DASHASH',
+        printPdf: 'Imprimer / PDF',
+        groupBadge: 'Groupe THEBEST — THEBESTWORLD',
+        subjectLabel: 'Matière :',
+        subjectLabel2: 'Matière :',
+        subjectValue: 'Langue Arabe',
+        classLabel: 'Classe :',
+        classLabel2: 'Classe :',
+        eerieSubKicker: '✦ Portail Gothique de Recherche Linguistique et Culturelle ✦',
+        welcomeBanner: 'Bienvenue dans THEBESTWORLD',
+        researchMainTitle: 'Recherche en Langue Arabe : Changements Numériques et Identité',
+        researchDesc: 'Plateforme interactive de 6 pages réunissant les 5 axes des étudiants et la page des sources dans une esthétique violette et noire gothique.',
+        leaderRole: 'Leader du Groupe & Concepteur du Site',
+        leaderName: 'Abdelrahman Samir Mohamed',
+        leaderNote: 'Leader du groupe THEBEST et concepteur de THEBESTWORLD — Courriel : abdelrhmansamirmohammed@gmail.com',
+        schoolInfoTitle: 'Informations Scolaires',
+        govLabel: 'Gouvernorat :',
+        govValue: 'Dakahlia',
+        adminLabel: 'Direction :',
+        adminValue: 'Mansoura Est',
+        schoolLabel: 'École :',
+        schoolValue: 'Lycée Mixte de Mahalla Damana',
+        studentsRosterTitle: 'Les 5 Étudiants (Cliquez sur un nom pour ouvrir sa page)',
+        clickToReveal: 'Cliquer pour ouvrir',
+        student1: 'Abdelrahman Samir Mohamed El-Geldy',
+        student2: 'Abdelmaguid Mohamed Abdelmaguid',
+        student3: 'Islam Ahmed Abdelghaffar',
+        student4: 'Omar Mohamed Ismail',
+        student5: 'Ahmed Ehab',
+        pageNum1: 'Page 1 — Axe 1',
+        pageNum2: 'Page 2 — Axe 2',
+        pageNum3: 'Page 3 — Axe 3',
+        pageNum4: 'Page 4 — Axe 4',
+        pageNum5: 'Page 5 — Axe 5',
+        tab1Sub: 'Page 1 • Axe 1',
+        tab2Sub: 'Page 2 • Axe 2',
+        tab3Sub: 'Page 3 • Axe 3',
+        tab4Sub: 'Page 4 • Axe 4',
+        tab5Sub: 'Page 5 • Axe 5',
+        tab6Sub: 'Page 6 • Sources',
+        tab6Title: 'Sources & Références',
+        preparedBy: 'Préparé par :',
+        groupLabel: 'Groupe :',
+        p1Badge: 'Page 1 sur 6 — Axe 1',
+        p1Heading: 'Impact des Plateformes et du Contenu Numérique Arabe sur la Conscience Linguistique des Jeunes',
+        p2Badge: 'Page 2 sur 6 — Axe 2',
+        p2Heading: 'Répercussions des Réseaux Sociaux sur l’Attachement des Jeunes au Patrimoine Culturel',
+        p3Badge: 'Page 3 sur 6 — Axe 3',
+        p3Heading: 'Rôle des Outils d’Apprentissage Électronique dans la Passion de l’Arabe et l’Identité Nationale',
+        p4Badge: 'Page 4 sur 6 — Axe 4',
+        p4Heading: 'Défis Linguistiques et Culturels de l’Immersion dans l’Espace Numérique Mondial',
+        p5Badge: 'Page 5 sur 6 — Axe 5',
+        p5Heading: 'Mécanismes Numériques Innovants pour Ancrer l’Identité et la Langue chez les Jeunes',
+        p6Badge: 'Page 6 sur 6 — Références',
+        p6Heading: 'Sources et Références Académiques',
+        pageFooterNote1: 'Page 1 — Groupe THEBEST | Classe 2/9',
+        nextToPage2: 'Aller à la Page 2 (Abdelmaguid Mohamed Abdelmaguid) ➔',
+        prevToPage1: '⬅ Page 1',
+        nextToPage3: 'Aller à la Page 3 (Islam Ahmed Abdelghaffar) ➔',
+        prevToPage2: '⬅ Page 2',
+        nextToPage4: 'Aller à la Page 4 (Omar Mohamed Ismail) ➔',
+        prevToPage3: '⬅ Page 3',
+        nextToPage5: 'Aller à la Page 5 (Ahmed Ehab) ➔',
+        prevToPage4: '⬅ Page 4',
+        nextToPage6: 'Aller à la Page 6 (Sources & Références) ➔',
+        prevToPage5: '⬅ Page 5',
+        backToPage1: 'Retour à la Page 1 ➔',
+        aiTitle: 'Assistant IA — THEBESTWORLD',
+        aiSubtitle: 'Répond aux questions sur les 5 axes, les étudiants, l’école et EL DASHASH',
+        aiOnline: 'En ligne',
+        qLeader: 'Qui est EL DASHASH et concepteur ?',
+        qStudents: 'Qui sont les 5 étudiants et leurs axes ?',
+        qSchool: 'Quelles sont les infos de l’école et classe ?',
+        qResearch: 'Résumé des Changements Numériques & Identité',
+        aiPlaceholder: 'Posez votre question à l’assistant IA...',
+        aiSend: 'Envoyer',
+        aiGreeting: 'Bienvenue dans THEBESTWORLD ! Je suis l’assistant IA de THEBESTWORLD. Interrogez-moi sur les 5 axes, les 5 étudiants, la classe 2/9 ou EL DASHASH.',
+        mailTitle: 'Contacter EL DASHASH (الدشاش)',
+        mailSubtitle: 'Envoyer un e-mail depuis n’importe quel appareil',
+        copyEmail: 'Copier l’e-mail',
+        copiedMsg: 'E-mail copié : abdelrhmansamirmohammed@gmail.com',
+        senderNameLabel: 'Votre Nom / Rôle',
+        senderNamePlaceholder: 'Ex. : Professeur / Élève / Visiteur',
+        mailSubjectLabel: 'Objet',
+        mailSubjectPlaceholder: 'Message pour EL DASHASH — Changements Numériques & Identité',
+        mailBodyLabel: 'Message',
+        mailBodyPlaceholder: 'Rédigez votre message pour ouvrir votre application mail...',
+        sendViaMailApp: 'Envoyer via E-mail (Mail)',
+        directMail: 'Mail Direct',
+        footerMeta: 'Groupe THEBEST • Lycée Mixte de Mahalla Damana • Mansoura Est • Dakahlia • Classe 2/9',
+        closingPhrase: 'Bienvenue dans le monde d’EL DASHASH — أهلا بيك في عالم الدشاش',
+        visitorModalTitle: 'Compteur et Registre des Visiteurs — THEBESTWORLD',
+        totalVisitsLabel: 'Visites Totales',
+        knownVisitorsCountLabel: 'Visiteurs Enregistrés',
+        registerYourVisit: 'Enregistrez votre nom et votre lien/rôle avec THEBESTWORLD :',
+        visitorNamePlaceholder: 'Nom (Ex. : M. Mahmoud / Visiteur)',
+        visitorRelationPlaceholder: 'Rôle / Lien (Enseignant, Élève, Invité...)',
+        saveVisitorBtn: 'Enregistrer dans le registre',
+        knownVisitorsListTitle: 'Visiteurs et leurs rôles :'
+      },
+      es: {
+        docTitle: 'THEBESTWORLD | Cambios Digitales e Identidad — EL DASHASH',
+        gateSubKicker: '✦ Portal de Entrada Gótico — EL DASHASH ✦',
+        gateWelcomeTitle: 'WELCOME TO THE BEST WORLD.',
+        gateDesc: 'Investigación en Lengua Árabe: Cambios Digitales e Identidad — Grupo THEBEST (Clase 2/9), Escuela Secundaria Mixta Mahalla Damana, Mansoura Este, Dakahlia.',
+        enterWorldBtn: 'Entrar a THEBESTWORLD ➔',
+        reopenGateBtn: 'Portal de entrada',
+        langLabel: 'Idioma:',
+        visitorsBadge: 'Visitantes:',
+        soundOn: 'Ambiente Terror: ACTIVADO',
+        soundOff: 'Ambiente Terror: SILENCIADO',
+        contactDashash: 'Contactar a EL DASHASH',
+        printPdf: 'Imprimir / PDF',
+        groupBadge: 'Grupo THEBEST — THEBESTWORLD',
+        subjectLabel: 'Asignatura:',
+        subjectLabel2: 'Asignatura:',
+        subjectValue: 'Lengua Árabe',
+        classLabel: 'Clase:',
+        classLabel2: 'Clase:',
+        eerieSubKicker: '✦ Portal Gótico de Investigación Lingüística y Cultural ✦',
+        welcomeBanner: 'Bienvenido a THEBESTWORLD',
+        researchMainTitle: 'Investigación en Lengua Árabe: Cambios Digitales e Identidad en Red',
+        researchDesc: 'Plataforma interactiva de 6 páginas con los 5 capítulos estudiantiles y referencias en un estilo gótico morado y negro.',
+        leaderRole: 'Líder del Grupo y Diseñador Web',
+        leaderName: 'Abdelrahman Samir Mohamed',
+        leaderNote: 'Líder del grupo THEBEST y diseñador de THEBESTWORLD — Correo: abdelrhmansamirmohammed@gmail.com',
+        schoolInfoTitle: 'Datos de la Portada Escolar',
+        govLabel: 'Gobernación:',
+        govValue: 'Dakahlia',
+        adminLabel: 'Dirección:',
+        adminValue: 'Mansoura Este',
+        schoolLabel: 'Escuela:',
+        schoolValue: 'Escuela Secundaria Mixta Mahalla Damana',
+        studentsRosterTitle: 'Los 5 Estudiantes (Haz clic en un nombre para abrir su página)',
+        clickToReveal: 'Clic para abrir página',
+        student1: 'Abdelrahman Samir Mohamed El-Geldy',
+        student2: 'Abdelmaguid Mohamed Abdelmaguid',
+        student3: 'Islam Ahmed Abdelghaffar',
+        student4: 'Omar Mohamed Ismail',
+        student5: 'Ahmed Ehab',
+        pageNum1: 'Página 1 — Capítulo 1',
+        pageNum2: 'Página 2 — Capítulo 2',
+        pageNum3: 'Página 3 — Capítulo 3',
+        pageNum4: 'Página 4 — Capítulo 4',
+        pageNum5: 'Página 5 — Capítulo 5',
+        tab1Sub: 'Pág. 1 • Cap. 1',
+        tab2Sub: 'Pág. 2 • Cap. 2',
+        tab3Sub: 'Pág. 3 • Cap. 3',
+        tab4Sub: 'Pág. 4 • Cap. 4',
+        tab5Sub: 'Pág. 5 • Cap. 5',
+        tab6Sub: 'Pág. 6 • Fuentes',
+        tab6Title: 'Fuentes y Referencias',
+        preparedBy: 'Elaborado por:',
+        groupLabel: 'Grupo:',
+        p1Badge: 'Página 1 de 6 — Capítulo 1',
+        p1Heading: 'Impacto de las Plataformas y el Contenido Digital Árabe en la Conciencia Lingüística Juvenil',
+        p2Badge: 'Página 2 de 6 — Capítulo 2',
+        p2Heading: 'Reflejo del Uso de Redes Sociales en el Apego Juvenil al Patrimonio Cultural',
+        p3Badge: 'Página 3 de 6 — Capítulo 3',
+        p3Heading: 'Rol de las Herramientas de E-Learning en la Pasión por el Árabe y la Identidad Nacional',
+        p4Badge: 'Página 4 de 6 — Capítulo 4',
+        p4Heading: 'Retos Lingüísticos y Culturales de la Inmersión en el Espacio Digital Global',
+        p5Badge: 'Página 5 de 6 — Capítulo 5',
+        p5Heading: 'Mecanismos Digitales Innovadores para Afianzar la Identidad y Lengua en la Juventud',
+        p6Badge: 'Página 6 de 6 — Referencias',
+        p6Heading: 'Fuentes y Referencias Académicas',
+        pageFooterNote1: 'Página 1 — Grupo THEBEST | Clase 2/9',
+        nextToPage2: 'Ir a Página 2 (Abdelmaguid Mohamed Abdelmaguid) ➔',
+        prevToPage1: '⬅ Página 1',
+        nextToPage3: 'Ir a Página 3 (Islam Ahmed Abdelghaffar) ➔',
+        prevToPage2: '⬅ Página 2',
+        nextToPage4: 'Ir a Página 4 (Omar Mohamed Ismail) ➔',
+        prevToPage3: '⬅ Página 3',
+        nextToPage5: 'Ir a Página 5 (Ahmed Ehab) ➔',
+        prevToPage4: '⬅ Página 4',
+        nextToPage6: 'Ir a Página 6 (Fuentes y Referencias) ➔',
+        prevToPage5: '⬅ Página 5',
+        backToPage1: 'Volver a Página 1 ➔',
+        aiTitle: 'Asistente IA — THEBESTWORLD',
+        aiSubtitle: 'Responde sobre los 5 capítulos, estudiantes, escuela y EL DASHASH',
+        aiOnline: 'En línea',
+        qLeader: '¿Quién es EL DASHASH y diseñador?',
+        qStudents: '¿Quiénes son los 5 estudiantes y temas?',
+        qSchool: '¿Cuáles son los datos de escuela y clase?',
+        qResearch: 'Resumen de Cambios Digitales e Identidad',
+        aiPlaceholder: 'Escribe tu pregunta para el asistente IA...',
+        aiSend: 'Enviar',
+        aiGreeting: '¡Bienvenido a THEBESTWORLD! Soy el asistente IA de THEBESTWORLD. Pregúntame sobre los 5 capítulos, los 5 estudiantes, la clase 2/9 o EL DASHASH.',
+        mailTitle: 'Contactar a EL DASHASH (الدشاش)',
+        mailSubtitle: 'Envía un correo desde cualquier teléfono, computadora o tableta',
+        copyEmail: 'Copiar Correo',
+        copiedMsg: 'Correo copiado: abdelrhmansamirmohammed@gmail.com',
+        senderNameLabel: 'Tu Nombre / Rol',
+        senderNamePlaceholder: 'Ej.: Profesor / Estudiante / Visitante',
+        mailSubjectLabel: 'Asunto',
+        mailSubjectPlaceholder: 'Mensaje para EL DASHASH — Cambios Digitales e Identidad',
+        mailBodyLabel: 'Mensaje',
+        mailBodyPlaceholder: 'Escribe tu mensaje para abrir tu aplicación de correo...',
+        sendViaMailApp: 'Enviar por Correo (Mail)',
+        directMail: 'Correo Directo',
+        footerMeta: 'Grupo THEBEST • Escuela Secundaria Mixta Mahalla Damana • Mansoura Este • Dakahlia • Clase 2/9',
+        closingPhrase: 'Bienvenido al mundo de EL DASHASH — أهلا بيك في عالم الدشاش',
+        visitorModalTitle: 'Contador y Registro de Visitantes — THEBESTWORLD',
+        totalVisitsLabel: 'Visitas Totales',
+        knownVisitorsCountLabel: 'Visitantes Registrados',
+        registerYourVisit: 'Registra tu nombre y tu vínculo/rol con THEBESTWORLD:',
+        visitorNamePlaceholder: 'Nombre (Ej.: Sr. Mahmoud / Visitante)',
+        visitorRelationPlaceholder: 'Rol / Vínculo (Docente, Alumno, Invitado...)',
+        saveVisitorBtn: 'Guardar en el registro',
+        knownVisitorsListTitle: 'Visitantes y su vínculo:'
+      }
+    };
+
+    // =========================================================================
+    // 2. محتوى الصفحات الست (5 صفحات للطلاب + صفحة 6 للمصادر بالعربية واللغات الأخرى)
+    // =========================================================================
+    const PAGES_CONTENT = {
+      ar: {
+        1: `
+          <p>يُقصد بالوعي اللغوي قدرة الفرد على إدراك طبيعة لغته ووظائفها، والتمييز بين مستوياتها التعبيرية، وفهم قواعدها ودلالاتها، وتقدير قيمتها بوصفها وعاءً للفكر ومرآةً للثقافة. ومع انتقال التفاعل اليومي للشباب العربي من الحيز المادي المباشر إلى الفضاء الرقمي، لم يعد الوعي اللغوي يتشكل داخل قاعات الدرس والكتب الورقية فحسب، بل بات يتكون أيضاً عبر شاشات الهواتف الذكية، ومقاطع الفيديو القصيرة، والبودكاست، والمنصات التفاعلية التي يرتادها الشباب لساعات طويلة يومياً.</p>
+          <p>يمثل الفضاء الرقمي ساحة تفاوض لغوي مفتوحة تتنازع فيها الفصحى المعيارية، واللهجات المحلية، والمصطلحات الأجنبية المقترضة، والرموز التعبيرية. وفي خضم هذا التنازع، يصبح الوعي اللغوي لدى الشاب العربي مرهوناً بجودة المحتوى الرقمي الذي يتعرض له، ومدى حضور لغة سليمة وواضحة وقادرة على التعبير عن القضايا المعاصرة بمرونة وجاذبية دون تكلف أو اغتراب.</p>
+          <p>أفرزت المنصات الرقمية أنماطاً كتابية وتخاطبية جديدة تتسم بالاختزال والسرعة والشفهية المكتوبة؛ حيث يميل كثير من المستخدمين الشباب إلى كتابة اللهجات العامية بحروف عربية أو لاتينية، أو استخدام الاختصارات والرموز البصرية بدلاً من الجمل التامة، مما قد يضعف الحس الإملائي والنحوي إذا لم يُوازن بقراءة محتوى عربي رصين ومضبوط.</p>
+          <p>في المقابل، لا ينبغي النظر إلى كل تطور رقمي بوصفه انحداراً لغوياً مطلقاً؛ فالتواصل عبر المنصات أتاح للشباب مساحات واسعة للتعبير الذاتي وتبادل الأفكار، وعندما يجد الشاب منصة تقدم لغة عربية فصيحة مبسطة وحية ومرتبطة باهتماماته الواقعية كالتقنية والسينما والرياضة والفكر، يتعزز إدراكه أن العربية لغة حية مواكبة للعصر.</p>
+        `,
+        2: `
+          <p>يشكل التراث الثقافي بنوعيه المادي—من عمارة وحرف وأزياء ومقتنيات—وغير المادي—من أمثال وحكايات وقيم وموسيقى وعادات وتقاليد—الركيزة التي تستمد منها الجماعة البشرية استمراريتها التاريخية وخصوصيتها الرمزية. ولا يعني التمسك بالتراث الجمود عند الماضي أو رفض كل جديد، بل يعني استيعاب القيم والمعاني التي صاغت تجربة المجتمع عبر القرون وإعادة قراءتها بما يخدم الحاضر ويغذي المستقبل.</p>
+          <p>مع تصاعد استخدام الشباب لوسائل التواصل الاجتماعي، أصبحت هذه المنصات مرآة مزدوجة؛ فهي قد تُبعد الشاب عن بيئته التراثية حين تغمره بتيارات ثقافية وافدة، وقد تقربه منها حين تقدم التراث بلغة بصرية وسردية معاصرة تلامس وجدانه وتبرز جماليات الحرف التقليدية والأمثال الشعبية والحكايات المحلية.</p>
+          <p>على الجانب الآخر، يطرح الانخراط الكثيف في وسائل التواصل الاجتماعي تحديات جادة أمام التمسك بالتراث الثقافي؛ إذ إن الاعتماد على السرعة ومحاكاة «الترندات» العالمية أو الإقليمية قد يؤدي إلى تسطيح الرموز التراثية واختزالها في لقطات استعراضية عابرة تفقدها عمقها القيمي ودلالتها الأصيلة، أو تولّد شعوراً بالاغتراب عن العادات المحلية.</p>
+          <p>كما تبرز إشكالية الفجوة بين التفاعل الافتراضي مع التراث والتمسك الفعلي به في السلوك اليومي؛ فالتمسك الحقيقي يتطلب جسراً يربط بين المعرفة والوجدان والممارسة المجتمعية الواقعية داخل الأسرة والمدرسة والمجتمع.</p>
+        `,
+        3: `
+          <p>شهد التعليم تحولاً كبيراً نحو البيئات الرقمية والتفاعلية، مما فتح آفاقاً واسعة لإعادة النظر في طرائق تدريس اللغة العربية والعلوم المرتبطة بالهوية الوطنية والتاريخ والجغرافيا والقيم المدنية. فبعد أن كانت هذه المواد تُقدَّم في كثير من الأحيان عبر قوالب تقليدية تعتمد على الحفظ والاستظهار، أتاحت أدوات التعليم الإلكتروني بناء تجارب تعلم أكثر حيوية وتفاعلية.</p>
+          <p>لا ينشأ الشغف باللغة العربية من كثرة القواعد المجردة أو طول النصوص الصعبة، بل ينمو حين يشعر المتعلم أن اللغة أداة للتواصل الفعّال، وفهم الذات، واكتشاف المعاني الجمالية والفكرية في سياقات ممتعة وذات معنى. وتوفر المنصات التفاعلية والألعاب التعليمية والقصص المصورة والاختبارات الفورية الذكية بيئة آمنة تحفز الدافعية الداخلية.</p>
+          <p>لا يقتصر دور التعليم الإلكتروني على الجوانب اللغوية فحسب، بل يمتد إلى تعزيز الهوية الوطنية عبر الجولات الافتراضية للمتاحف والمواقع التاريخية، والخرائط التفاعلية، والأرشيفات الرقمية، والمشاريع الطلابية التعاونية التي توثق ملامح الوطن بلغة عربية سليمة.</p>
+          <p>ويظل نجاح هذه الأدوات مشروطاً بحسن التصميم التربوي، وتأهيل المعلمين، والدقة اللغوية العالية داخل المنصات العربية حتى لا تتحول التقنية إلى مجرد نقل جامد لصفحات الكتب الورقية.</p>
+        `,
+        4: `
+          <p>يمثل الفضاء الرقمي العالمي شبكة متشابكة من المنصات والبرمجيات ومحركات البحث والمجتمعات الافتراضية العابرة للحدود. غير أن هذا الفضاء ليس محايداً من حيث التوازنات اللغوية والثقافية؛ إذ تتصدر فيه لغات بعينها—وفي مقدمتها اللغة الإنجليزية—إنتاج البرمجيات والواجهات التقنية والنماذج الذكائية والمحتوى الأكثر انتشاراً.</p>
+          <p>على الصعيد اللغوي، يواجه المتحدثون بالعربية تحديات مترابطة تشمل ظاهرة المزج اللغوي أو التناوب الشفري غير المنضبط، واتساع الفجوة المصطلحية في مجالات العلوم الحديثة والذكاء الاصطناعي والبرمجة، وتراجع حضور العربية الفصحى لصالح لهجات محلية أو لغات أجنبية في كثير من الفضاءات التفاعلية العالمية.</p>
+          <p>وعلى الصعيد الثقافي، يؤدي الانغماس غير المتوازن إلى تحديات الهيمنة الثقافية وتآكل الخصوصية وإعادة تشكيل القيم، حيث تُقدَّم أنماط سلوكية واستهلاكية معولمة بوصفها رمزاً للحداثة بينما تُصوَّر القيم المحلية أحياناً بوصفها قيوداً، فضلاً عن إشكالية اختزال الهوية في صور نمطية مبسطة.</p>
+          <p>ولا تتحقق مواجهة هذه التحديات بالعزلة أو الانغلاق الرقمي، بل بالانفتاح الواعي، والتمكين اللغوي والتقني، وبناء محتوى عربي أصيل ومعاصر يجمع بين الأصالة والقدرة على مخاطبة العالم بوضوح وثقة.</p>
+        `,
+        5: `
+          <p>يختلف النشء اليوم عن الأجيال السابقة في كونه «رقمياً بالفطرة»؛ فهو يتعامل مع الشاشات والواجهات التفاعلية منذ سنواته الأولى، ويتوقع استجابة فورية، وتجربة بصرية وصوتية جذابة، ومشاركة نشطة لا مجرد استقبال سلبي. ولترسيخ اللغة العربية والهوية الوطنية في وجدان النشء، لابد من ملاقاتهم في بيئتهم الرقمية بأدوات مبتكرة تحترم ذكاءهم وتخاطب خيالهم.</p>
+          <ul class="list-disc pr-6 space-y-2.5">
+            <li><strong>منصات السرد التفاعلي والقصص المتفرعة:</strong> تطبيقات قصصية باللغة العربية السليمة يختار فيها الناشئ مسارات الأحداث في سياقات مستوحاة من التاريخ العربي والتراث والقيم الوطنية.</li>
+            <li><strong>ألعاب رقمية تعليمية تستلهم الموروث واللغة:</strong> ألعاب مغامرات وألغاز تعتمد على حل الشفرات اللغوية وبناء الكلمات واكتشاف المعالم التاريخية والثقافية للوطن.</li>
+            <li><strong>مساعدات لغوية وحوارية ذكية صديقة للنشء:</strong> روبوتات ومساعدات عربية فصحى مبسطة تدعم الكتابة ومراجعة النصوص والحوار المعرفي التفاعلي.</li>
+            <li><strong>مختبرات رقمية لصناعة المحتوى للنشء:</strong> منصات آمنة لإنتاج قصص مصورة وبودكاست قصير ورسوم متحركة وتقارير عن التراث المحلي باللغة العربية.</li>
+            <li><strong>أطالس ومتاحف رقمية تفاعلية ومبادرات أسرية:</strong> خرائط ومتاحف افتراضية وتحديات تجمع الأسرة والمدرسة والفضاء الرقمي لتعزيز الانتماء.</li>
+          </ul>
+          <p>وتستلزم استدامة هذه المقترحات الشراكة بين أهل اللغة والتربويين ومطوري البرمجيات، وحماية خصوصية النشء، وقياس الأثر الفعلي في الطلاقة اللغوية والانتماء الوطني.</p>
+        `,
+        6: `
+          <p>فيما يلي قائمة المصادر والمراجع العلمية والثقافية المعتمدة في إعداد محاور هذا البحث ضمن عالم THEBEST:</p>
+          <ol class="list-decimal pr-6 space-y-3">
+            <li>الحربي، فهد بن صالح (2021). <em>الوعي اللغوي للشباب العربي في الفضاء الرقمي: دراسة في التحولات والاتجاهات</em>. مجلة الدراسات اللغوية والأدبية، (18)، 45–78.</li>
+            <li>درويش، سمر محمود (2020). <em>أنماط الكتابة والتواصل عبر شبكات التواصل الاجتماعي وأثرها في المهارات اللغوية</em>. دار الفكر العربي، القاهرة.</li>
+            <li>منصور، طارق عبد المجيد (2022). <em>صناعة المحتوى الرقمي العربي ودورها في تنمية الذائقة اللغوية والثقافية</em>. المركز الثقافي العربي، بيروت والدار البيضاء.</li>
+            <li>القاسمي، نورة إبراهيم (2021). <em>وسائل التواصل الاجتماعي والتراث الثقافي غير المادي: إشكالات التلقي وإعادة التمثيل</em>. مجلة التراث والثقافة المعاصرة، (12)، 102–134.</li>
+            <li>بدوي، هشام حسن (2019). <em>الشباب والهوية الثقافية في عصر الإعلام الرقمي</em>. الهيئة المصرية العامة للكتاب، القاهرة.</li>
+            <li>نصار، إيمان علي (2022). <em>توظيف البيئات التعليمية التفاعلية في تنمية الشغف باللغة العربية والمهارات التواصلية</em>. مجلة التربية الحديثة وتقنيات التعليم، (27)، 61–94.</li>
+            <li>سالم، محمود السيد (2021). <em>التعليم الإلكتروني وتعزيز قيم الانتماء والهوية الوطنية لدى المتعلمين</em>. دار النهضة العربية، القاهرة.</li>
+            <li>شاهين، وليد يوسف (2020). <em>العولمة الرقمية واللغة العربية: تحديات المصطلح والفضاء الشبكي</em>. المنظمة العربية للتربية والثقافة والعلوم (ألكسو)، تونس.</li>
+            <li>خليفة، رانيا أحمد (2021). <em>الفضاء الرقمي العالمي والخصوصية الثقافية: قراءة في آليات التفاعل والتمثيل</em>. مجلة العلوم الإنسانية والاجتماعية، (34)، 15–42.</li>
+            <li>عبد الله، كريم محمد (2023). <em>التصميم التعليمي والرقمي المبتكر لترسيخ الهوية واللغة لدى النشء</em>. دار الكتاب الجامعي، الرياض.</li>
+          </ol>
+        `
+      },
+      en: {
+        1: `
+          <p>Linguistic awareness is a person’s ability to understand the nature and functions of their language, distinguish its expressive levels, grasp its rules and semantics, and value it as a vessel of thought and mirror of culture. As youth interaction shifts to digital screens, short videos, podcasts, and interactive platforms, linguistic awareness is shaped well beyond traditional classrooms.</p>
+          <p>Digital space acts as an open arena of linguistic negotiation where standard Arabic, local dialects, borrowed foreign terms, and visual symbols interact. Youth linguistic awareness depends heavily on content quality and the presence of clear, expressive, and culturally authentic Arabic.</p>
+          <p>While fast-paced digital habits—such as abbreviations, emojis, and colloquial spelling—can weaken orthography if unguided, digital platforms also empower young creators to share literature, science, and culture in engaging ways.</p>
+        `,
+        2: `
+          <p>Cultural heritage—both tangible (architecture, crafts, attire) and intangible (proverbs, tales, values, music, customs)—anchors a community’s historical continuity and symbolic identity. Preserving heritage means understanding timeless values and reinterpreting them meaningfully today.</p>
+          <p>Social media functions as a double-edged mirror: viral trends and globalized lifestyles can flatten symbols or create cultural alienation, whereas specialized initiatives and creative storytelling revive crafts, folklore, and local memory for younger generations.</p>
+          <p>Bridging online engagement with real-world family, school, and community practices remains essential for genuine cultural attachment.</p>
+        `,
+        3: `
+          <p>Interactive e-learning environments transform how Arabic and national identity subjects are taught, moving beyond rote memorization toward active exploration, gamified challenges, interactive comics, and instant feedback.</p>
+          <p>Passion for Arabic grows when learners experience the language as a living tool for self-expression and beauty. Virtual museum tours, interactive maps, digital archives, and collaborative student projects deepen national belonging alongside linguistic mastery.</p>
+        `,
+        4: `
+          <p>The global digital space is shaped by asymmetric linguistic and cultural power, where certain languages dominate software interfaces, AI models, and global media. Arabic speakers face code-mixing, terminology gaps in modern tech and AI, and diminished standard Arabic in global spaces.</p>
+          <p>Cultural globalization can also promote homogenized consumption patterns or simplified stereotypes. Facing these challenges requires conscious openness, linguistic and technical empowerment, and confident contemporary Arabic content.</p>
+        `,
+        5: `
+          <p>Today’s youth are digital natives who expect immediate interactivity, rich visuals, and active participation. To anchor Arabic language and national identity in young minds, we must meet them with creative tools:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Interactive Branching Stories:</strong> Arabic narratives where youth shape plot choices rooted in heritage and national values.</li>
+            <li><strong>Heritage & Language Games:</strong> Puzzles and adventures built around vocabulary, grammar, and historical landmarks.</li>
+            <li><strong>Youth-Friendly Arabic AI Companions:</strong> Guided conversational helpers supporting writing, review, and inquiry in clear Arabic.</li>
+            <li><strong>Youth Content Labs & Virtual Atlases:</strong> Safe creative spaces and interactive maps connecting family, school, and digital culture.</li>
+          </ul>
+        `,
+        6: `
+          <p>Key academic and cultural references supporting THEBESTWORLD research:</p>
+          <ol class="list-decimal pl-6 space-y-2.5">
+            <li>Al-Harbi, F. S. (2021). <em>Linguistic Awareness of Arab Youth in the Digital Space</em>. Journal of Linguistic & Literary Studies, (18), 45–78.</li>
+            <li>Darwish, S. M. (2020). <em>Writing & Communication Patterns on Social Networks</em>. Dar Al-Fikr Al-Arabi, Cairo.</li>
+            <li>Mansour, T. A. (2022). <em>Arabic Digital Content Creation & Linguistic Taste</em>. Arab Cultural Center.</li>
+            <li>Al-Qasimi, N. I. (2021). <em>Social Media & Intangible Cultural Heritage</em>. Contemporary Heritage Journal, (12), 102–134.</li>
+            <li>Badawi, H. H. (2019). <em>Youth & Cultural Identity in the Digital Media Era</em>. GEBO, Cairo.</li>
+            <li>Nassar, E. A. (2022). <em>Interactive Learning Environments & Passion for Arabic</em>. Journal of Modern Education, (27), 61–94.</li>
+            <li>Salem, M. S. (2021). <em>E-Learning & National Identity Among Learners</em>. Dar Al-Nahda Al-Arabia.</li>
+            <li>Shaheen, W. Y. (2020). <em>Digital Globalization & the Arabic Language</em>. ALECSO, Tunis.</li>
+            <li>Khalifa, R. A. (2021). <em>Global Digital Space & Cultural Privacy</em>. Journal of Humanities & Social Sciences, (34), 15–42.</li>
+            <li>Abdullah, K. M. (2023). <em>Innovative Digital & Instructional Design for Youth Identity</em>. Dar Al-Kitab Al-Jami.</li>
+          </ol>
+        `
+      },
+      fr: {
+        1: `
+          <p>La conscience linguistique désigne la capacité d’un individu à comprendre sa langue, ses niveaux d’expression et sa valeur culturelle. À l’ère des écrans, vidéos courtes et podcasts, elle se forge aussi dans l’espace numérique.</p>
+          <p>Les plateformes numériques favorisent parfois l’abrègement et l’alternance codique, mais elles offrent aussi un espace vivant pour diffuser un arabe clair, moderne et attractif auprès des jeunes.</p>
+        `,
+        2: `
+          <p>Le patrimoine matériel et immatériel assure la continuité historique d’une communauté. Les réseaux sociaux peuvent soit banaliser les symboles par les tendances rapides, soit valoriser les métiers traditionnels, contes et valeurs locales lorsqu’ils sont mis en scène avec soin.</p>
+        `,
+        3: `
+          <p>L’apprentissage numérique interactif — jeux éducatifs, récits illustrés, visites virtuelles de musées et projets collaboratifs — renforce la motivation pour la langue arabe et l’attachement à l’identité nationale.</p>
+        `,
+        4: `
+          <p>L’espace numérique mondial présente des déséquilibres linguistiques et culturels (terminologie technique, anglicismes, stéréotypes). Y faire face exige une ouverture lucide, la maîtrise numérique et une création culturelle arabe vivante.</p>
+        `,
+        5: `
+          <p>Pour ancrer la langue et l’identité chez les jeunes natifs du numérique : histoires interactives, jeux linguistiques et patrimoniaux, assistants arabes adaptés, ateliers de création et atlas numériques participatifs.</p>
+        `,
+        6: `
+          <p>Références principales de la recherche du groupe THEBEST :</p>
+          <ol class="list-decimal pl-6 space-y-2">
+            <li>Al-Harbi, F. S. (2021). <em>Conscience linguistique de la jeunesse arabe dans l’espace numérique</em>.</li>
+            <li>Darwish, S. M. (2020). <em>Pratiques d’écriture sur les réseaux sociaux</em>. Le Caire.</li>
+            <li>Mansour, T. A. (2022). <em>Création de contenu numérique arabe</em>.</li>
+            <li>Al-Qasimi, N. I. (2021). <em>Réseaux sociaux et patrimoine culturel immatériel</em>.</li>
+            <li>Badawi, H. H. (2019). <em>Jeunesse et identité culturelle à l’ère numérique</em>.</li>
+            <li>Nassar, E. A. (2022) ; Salem, M. S. (2021) ; Shaheen, W. Y. (ALECSO, 2020) ; Khalifa, R. A. (2021) ; Abdullah, K. M. (2023).</li>
+          </ol>
+        `
+      },
+      es: {
+        1: `
+          <p>La conciencia lingüística es la capacidad de comprender la lengua, sus registros y su valor cultural. Hoy se construye tanto en el aula como en redes, videos breves y pódcast.</p>
+          <p>Aunque las abreviaturas y mezclas lingüísticas pueden debilitar la norma, el contenido digital árabe de calidad acerca el idioma a los jóvenes de forma natural y creativa.</p>
+        `,
+        2: `
+          <p>El patrimonio material e inmaterial sostiene la memoria colectiva. Las redes sociales pueden trivializar símbolos en tendencias fugaces o revitalizar oficios, relatos y valores cuando se presentan con profundidad.</p>
+        `,
+        3: `
+          <p>El aprendizaje digital interactivo —juegos, narrativa multimedia, museos virtuales y proyectos colaborativos— impulsa el gusto por el árabe y el sentido de identidad nacional.</p>
+        `,
+        4: `
+          <p>El espacio digital global muestra asimetrías idiomáticas y culturales, brechas terminológicas y estereotipos. Afrontarlo requiere apertura crítica, competencia digital y producción cultural propia.</p>
+        `,
+        5: `
+          <p>Propuestas digitales para afianzar lengua e identidad en la juventud: relatos interactivos, juegos sobre patrimonio e idioma, asistentes en árabe claro, laboratorios creativos y atlas virtuales.</p>
+        `,
+        6: `
+          <p>Fuentes y referencias académicas de THEBESTWORLD:</p>
+          <ol class="list-decimal pl-6 space-y-2">
+            <li>Al-Harbi, F. S. (2021). <em>Conciencia lingüística de la juventud árabe en el espacio digital</em>.</li>
+            <li>Darwish, S. M. (2020). <em>Patrones de escritura en redes sociales</em>. El Cairo.</li>
+            <li>Mansour, T. A. (2022). <em>Creación de contenido digital árabe</em>.</li>
+            <li>Al-Qasimi, N. I. (2021). <em>Redes sociales y patrimonio cultural inmaterial</em>.</li>
+            <li>Badawi, H. H. (2019). <em>Juventud e identidad cultural en la era digital</em>.</li>
+            <li>Nassar, E. A. (2022); Salem, M. S. (2021); Shaheen, W. Y. (ALECSO, 2020); Khalifa, R. A. (2021); Abdullah, K. M. (2023).</li>
+          </ol>
+        `
+      }
+    };
+
+    // =========================================================================
+    // 3. مُركّب صوتي مرعب خفيف عبر Web Audio API (بدون ملفات خارجية)
+    // =========================================================================
+    const HorrorAudio = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playClick() {
+        if (!enabled) return;
+        const c = ensureContext();
+        if (!c) return;
+        try {
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(155, now);
+          osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
+
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } catch (_) {}
+      }
+
+      function playEerieChime() {
+        if (!enabled) return;
+        const c = ensureContext();
+        if (!c) return;
+        try {
+          const now = c.currentTime;
+          [220, 277.18, 329.63].forEach((freq, idx) => {
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.05);
+            gain.gain.setValueAtTime(0.03, now + idx * 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.05 + 0.45);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now + idx * 0.05);
+            osc.stop(now + idx * 0.05 + 0.48);
+          });
+        } catch (_) {}
+      }
+
+      return {
+        playClick,
+        playEerieChime,
+        setEnabled(val) {
+          enabled = val;
+          if (enabled) playEerieChime();
+        },
+        isEnabled() {
+          return enabled;
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 4. جسيمات بنفسجية مرعبة على Canvas متجاوب
+    // =========================================================================
+    (() => {
+      const canvas = document.getElementById('horror-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animId = null;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(65, Math.max(24, Math.floor((canvas.width * canvas.height) / 28000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.4 + 0.7,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -(Math.random() * 0.45 + 0.12),
+          alpha: Math.random() * 0.65 + 0.2
+        }));
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(192, 132, 252, ${p.alpha})`;
+          ctx.fill();
+        }
+        animId = requestAnimationFrame(render);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      render();
+      window.addEventListener('beforeunload', () => {
+        if (animId) cancelAnimationFrame(animId);
+      });
+    })();
+
+    // =========================================================================
+    // 5. إدارة اللغات والصفحات الست والزوار ومساعد الذكاء الاصطناعي والبريد والطباعة
+    // =========================================================================
+    (() => {
+      let currentLang = 'ar';
+      let currentPage = '1';
+
+      // --- تطبيق اللغة والاتجاه (RTL / LTR) ---
+      function applyLanguage(lang) {
+        currentLang = TRANSLATIONS[lang] ? lang : 'ar';
+        const dict = TRANSLATIONS[currentLang];
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.title = dict.docTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key] !== undefined) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const isActive = btn.getAttribute('data-lang') === currentLang;
+          btn.className = isActive
+            ? 'lang-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-700 text-white border border-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.5)] cursor-pointer'
+            : 'lang-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-950/70 text-purple-200 border border-purple-500/30 hover:border-purple-300 cursor-pointer';
+        });
+
+        // تحديث محتوى الصفحات الست باللغة المختارة
+        const contentMap = PAGES_CONTENT[currentLang] || PAGES_CONTENT.ar;
+        for (let i = 1; i <= 6; i++) {
+          const target = document.getElementById(`page-${i}-body`);
+          if (target && contentMap[i]) {
+            target.innerHTML = contentMap[i];
+          }
+        }
+
+        // تحديث نص زر الصوت حسب حالته
+        const soundTextEl = document.getElementById('sound-text');
+        if (soundTextEl) {
+          soundTextEl.textContent = HorrorAudio.isEnabled() ? dict.soundOn : dict.soundOff;
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          HorrorAudio.playClick();
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // --- التنقل بين الصفحات الست (1-5 للطلاب + 6 للمصادر) ---
+      function openPage(pageId) {
+        currentPage = String(pageId);
+        document.querySelectorAll('[data-page-panel]').forEach(panel => {
+          if (panel.getAttribute('data-page-panel') === currentPage) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.page-tab-btn').forEach(tab => {
+          if (tab.getAttribute('data-page') === currentPage) {
+            tab.classList.add('active-tab');
+          } else {
+            tab.classList.remove('active-tab');
+          }
+        });
+
+        HorrorAudio.playEerieChime();
+        const activePanel = document.getElementById(`page-${currentPage}`);
+        if (activePanel) {
+          activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      document.querySelectorAll('.page-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => openPage(btn.getAttribute('data-page')));
+      });
+
+      document.querySelectorAll('[data-open-page]').forEach(btn => {
+        btn.addEventListener('click', () => openPage(btn.getAttribute('data-open-page')));
+      });
+
+      // --- زر الصوت المرعب ---
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundIcon = document.getElementById('sound-icon');
+      if (soundToggleBtn) {
+        soundToggleBtn.addEventListener('click', () => {
+          const nextState = !HorrorAudio.isEnabled();
+          HorrorAudio.setEnabled(nextState);
+          if (soundIcon) soundIcon.textContent = nextState ? '🕯️' : '🔇';
+          const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+          const soundTextEl = document.getElementById('sound-text');
+          if (soundTextEl) soundTextEl.textContent = nextState ? dict.soundOn : dict.soundOff;
+        });
+      }
+
+      // --- زر الطباعة وحفظ PDF ---
+      const printBtn = document.getElementById('print-pdf-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          HorrorAudio.playClick();
+          document.body.classList.add('print-all-pages');
+          window.print();
+          setTimeout(() => {
+            document.body.classList.remove('print-all-pages');
+          }, 600);
+        });
+      }
+
+      // --- عداد الزوار ومعرفتهم (localStorage) ---
+      const VISITS_KEY = 'thebestworld_total_visits_v1';
+      const KNOWN_VISITORS_KEY = 'thebestworld_known_visitors_v1';
+
+      // --- إدارة واجهة الدخول: WELCOME TO THE BEST WORLD. ---
+      const gateOverlay = document.getElementById('entrance-gate-overlay');
+      const enterWorldBtn = document.getElementById('enter-world-btn');
+      const reopenGateBtn = document.getElementById('reopen-gate-btn');
+
+      function openEntranceGate() {
+        if (!gateOverlay) return;
+        HorrorAudio.playClick();
+        gateOverlay.classList.remove('hidden');
+        gateOverlay.classList.add('flex');
+      }
+
+      function closeEntranceGate() {
+        if (!gateOverlay) return;
+        HorrorAudio.playEerieChime();
+        gateOverlay.classList.add('hidden');
+        gateOverlay.classList.remove('flex');
+      }
+
+      if (enterWorldBtn) {
+        enterWorldBtn.addEventListener('click', () => closeEntranceGate());
+      }
+
+      if (reopenGateBtn) {
+        reopenGateBtn.addEventListener('click', openEntranceGate);
+      }
+
+      function initVisitors() {
+        let count = parseInt(localStorage.getItem(VISITS_KEY) || '127', 10);
+        if (Number.isNaN(count) || count < 0) count = 127;
+        count += 1;
+        localStorage.setItem(VISITS_KEY, String(count));
+
+        let known = [];
+        try {
+          known = JSON.parse(localStorage.getItem(KNOWN_VISITORS_KEY) || '[]');
+          if (!Array.isArray(known)) known = [];
+        } catch (_) {
+          known = [];
+        }
+
+        if (known.length === 0) {
+          known = [
+            { name: 'عبد الرحمن سمير محمد (EL DASHASH)', role: 'ليدر المجموعة ومصمم الموقع — فصل 2/9', time: 'THEBEST' },
+            { name: 'أ. معلم اللغة العربية', role: 'مشرف ومقيّم البحث — مدرسة محلة الدمنة الثانوية المشتركة', time: '2/9' }
+          ];
+          localStorage.setItem(KNOWN_VISITORS_KEY, JSON.stringify(known));
+        }
+
+        renderVisitorStats(count, known);
+      }
+
+      function renderVisitorStats(count, known) {
+        const displayEl = document.getElementById('visitor-count-display');
+        const modalTotalEl = document.getElementById('modal-total-visits');
+        const modalKnownEl = document.getElementById('modal-known-count');
+        const listEl = document.getElementById('known-visitors-list');
+
+        if (displayEl) displayEl.textContent = String(count);
+        if (modalTotalEl) modalTotalEl.textContent = String(count);
+        if (modalKnownEl) modalKnownEl.textContent = String(known.length);
+
+        if (listEl) {
+          listEl.innerHTML = known
+            .slice()
+            .reverse()
+            .map(item => `
+              <li class="p-3 rounded-xl bg-black/60 border border-purple-500/25 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <strong class="text-white font-extrabold">${escapeHtml(item.name)}</strong>
+                  <span class="text-purple-300"> — ${escapeHtml(item.role)}</span>
+                </div>
+                <span class="text-[11px] text-fuchsia-300 font-bold">${escapeHtml(item.time || '')}</span>
+              </li>
+            `)
+            .join('');
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      const visitorModal = document.getElementById('visitor-modal');
+      const openVisitorBtn = document.getElementById('open-visitor-btn');
+      const closeVisitorBtn = document.getElementById('close-visitor-btn');
+      const visitorForm = document.getElementById('visitor-checkin-form');
+
+      if (openVisitorBtn && visitorModal) {
+        openVisitorBtn.addEventListener('click', () => {
+          HorrorAudio.playClick();
+          visitorModal.classList.remove('hidden');
+          visitorModal.classList.add('flex');
+        });
+      }
+
+      if (closeVisitorBtn && visitorModal) {
+        closeVisitorBtn.addEventListener('click', () => {
+          HorrorAudio.playClick();
+          visitorModal.classList.add('hidden');
+          visitorModal.classList.remove('flex');
+        });
+      }
+
+      if (visitorModal) {
+        visitorModal.addEventListener('click', (e) => {
+          if (e.target === visitorModal) {
+            visitorModal.classList.add('hidden');
+            visitorModal.classList.remove('flex');
+          }
+        });
+      }
+
+      if (visitorForm) {
+        visitorForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('visitor-name-input');
+          const relInput = document.getElementById('visitor-relation-input');
+          const name = (nameInput?.value || '').trim();
+          const role = (relInput?.value || '').trim();
+          if (!name || !role) return;
+
+          HorrorAudio.playEerieChime();
+          const currentCount = parseInt(localStorage.getItem(VISITS_KEY) || '128', 10) || 128;
+          let known = [];
+          try {
+            known = JSON.parse(localStorage.getItem(KNOWN_VISITORS_KEY) || '[]');
+          } catch (_) {
+            known = [];
+          }
+          const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          known.push({ name, role, time: nowTime });
+          localStorage.setItem(KNOWN_VISITORS_KEY, JSON.stringify(known));
+          renderVisitorStats(currentCount, known);
+
+          if (nameInput) nameInput.value = '';
+          if (relInput) relInput.value = '';
+        });
+      }
+
+      // --- مساعد الذكاء الاصطناعي التفاعلي ---
+      const aiChatMessages = document.getElementById('ai-chat-messages');
+      const aiChatForm = document.getElementById('ai-chat-form');
+      const aiInput = document.getElementById('ai-input');
+
+      function appendAiMessage(text, isUser = false) {
+        if (!aiChatMessages) return;
+        const bubble = document.createElement('div');
+        bubble.className = isUser
+          ? 'p-3 rounded-2xl bg-purple-700/80 text-white text-xs sm:text-sm font-bold border border-purple-300/40 max-w-[85%] ms-auto'
+          : 'p-3.5 rounded-2xl bg-purple-950/85 text-purple-100 text-xs sm:text-sm border border-purple-500/35 max-w-[90%] me-auto leading-relaxed';
+        bubble.textContent = text;
+        aiChatMessages.appendChild(bubble);
+        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+      }
+
+      function generateAiReply(question) {
+        const q = question.toLowerCase();
+        if (q.includes('دشاش') || q.includes('dashash') || q.includes('مصمم') || q.includes('ليدر') || q.includes('leader') || q.includes('عبد الرحمن')) {
+          return 'قائد مجموعة THEBEST ومصمم الموقع هو عبد الرحمن سمير محمد (المعروف أيضاً باسم EL DASHASH / الدشاش)، ويمكن التواصل معه عبر البريد الإلكتروني: abdelrhmansamirmohammed@gmail.com.';
+        }
+        if (q.includes('طلاب') || q.includes('5') || q.includes('محاور') || q.includes('students') || q.includes('chapters')) {
+          return 'يشارك في البحث 5 طلاب موزعين على 6 صفحات (الصفحات 1–5 للمحاور الخمسة وصفحة 6 للمصادر): (1) عبد الرحمن سمير محمد الجلدي، (2) عبد المجيد محمد عبد المجيد، (3) إسلام أحمد عبد الغفار، (4) عمر محمد إسماعيل، (5) أحمد إيهاب.';
+        }
+        if (q.includes('مدرسة') || q.includes('فصل') || q.includes('محافظة') || q.includes('إدارة') || q.includes('2/9') || q.includes('school')) {
+          return 'البيانات المدرسية: محافظة الدقهلية — إدارة شرق المنصورة — مدرسة محلة الدمنة الثانوية المشتركة — مادة اللغة العربية — فصل 2/9 — مجموعة THEBEST.';
+        }
+        if (q.includes('مصادر') || q.includes('مراجع') || q.includes('6') || q.includes('sources')) {
+          return 'الصفحة رقم 6 مخصصة بالكامل للمصادر والمراجع العلمية المعتمدة في محاور البحث.';
+        }
+        return 'مرحباً بك في عالم THEBEST! يتناول هذا البحث «التغيرات الرقمية والهوية» عبر خمسة محاور تفاعلية (من أثر المنصات والوعي اللغوي، والتواصل الاجتماعي والتراث، والتعليم الإلكتروني، وتحديات الفضاء الرقمي العالمي، إلى المقترحات المبتكرة للنشء) بالإضافة إلى صفحة المصادر (صفحة 6) وإمكانية مراسلة الدشاش على abdelrhmansamirmohammed@gmail.com.';
+      }
+
+      if (aiChatForm && aiInput) {
+        aiChatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = aiInput.value.trim();
+          if (!text) return;
+          HorrorAudio.playClick();
+          appendAiMessage(text, true);
+          aiInput.value = '';
+          const reply = generateAiReply(text);
+          setTimeout(() => {
+            HorrorAudio.playEerieChime();
+            appendAiMessage(reply, false);
+          }, 220);
+        });
+      }
+
+      document.querySelectorAll('.ai-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          HorrorAudio.playClick();
+          const qKey = btn.getAttribute('data-q');
+          const label = btn.textContent.trim();
+          appendAiMessage(label, true);
+          let samplePrompt = label;
+          if (qKey === 'leader') samplePrompt = 'من هو الدشاش ومصمم الموقع؟';
+          else if (qKey === 'students') samplePrompt = 'من هم الطلاب الـ 5 ومحاورهم؟';
+          else if (qKey === 'school') samplePrompt = 'ما بيانات المدرسة والفصل؟';
+          else if (qKey === 'research') samplePrompt = 'التغيرات الرقمية والهوية';
+          setTimeout(() => {
+            HorrorAudio.playEerieChime();
+            appendAiMessage(generateAiReply(samplePrompt), false);
+          }, 200);
+        });
+      });
+
+      // --- مراسلة الدشاش عبر البريد الإلكتروني (متوافق مع كل الأجهزة) ---
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyFeedback = document.getElementById('copy-email-feedback');
+      const targetEmail = 'abdelrhmansamirmohammed@gmail.com';
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          HorrorAudio.playClick();
+          const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+          let copied = false;
+          try {
+            const tempInput = document.createElement('input');
+            tempInput.value = targetEmail;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(tempInput);
+          } catch (_) {
+            copied = false;
+          }
+          if (copyFeedback) {
+            copyFeedback.textContent = copied ? dict.copiedMsg : targetEmail;
+            copyFeedback.classList.remove('hidden');
+          }
+        });
+      }
+
+      const mailForm = document.getElementById('dashash-mail-form');
+      const directMailto = document.getElementById('direct-mailto-link');
+
+      function updateMailtoHref() {
+        const sender = (document.getElementById('mail-sender-name')?.value || '').trim();
+        const subj = (document.getElementById('mail-subject')?.value || 'رسالة إلى الدشاش — عالم THEBEST').trim();
+        const bodyText = (document.getElementById('mail-body')?.value || '').trim();
+        const platformInfo = navigator.userAgent ? `\n\n[Device: ${navigator.platform || 'Web'}]` : '';
+        const fullBody = `${sender ? `From: ${sender}\n` : ''}${bodyText}${platformInfo}`;
+        const href = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(fullBody)}`;
+        if (directMailto) directMailto.href = href;
+        return href;
+      }
+
+      if (mailForm) {
+        ['mail-sender-name', 'mail-subject', 'mail-body'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('input', updateMailtoHref);
+        });
+
+        mailForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          HorrorAudio.playEerieChime();
+          const href = updateMailtoHref();
+          const tempAnchor = document.createElement('a');
+          tempAnchor.href = href;
+          tempAnchor.rel = 'noopener noreferrer';
+          document.body.appendChild(tempAnchor);
+          tempAnchor.click();
+          document.body.removeChild(tempAnchor);
+        });
+      }
+
+      // التهيئة الأولية
+      applyLanguage('ar');
+      openPage('1');
+      initVisitors();
+      appendAiMessage(TRANSLATIONS.ar.aiGreeting, false);
+    })();
+  </script>
+</body>
+</html>
